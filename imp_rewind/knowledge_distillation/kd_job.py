@@ -215,7 +215,14 @@ def run_trial(ctx, mask, rnd, t, rdir, teacher):
         if st.get("fingerprint") == ctx.fp:
             model.load_state_dict(st["model"])
             opt.load_state_dict(st["opt"])
-            gen.set_state(st["gen"])
+            gen_state = st["gen"]
+
+            if not isinstance(gen_state, torch.Tensor):
+                gen_state = torch.tensor(gen_state, dtype=torch.uint8)
+            else:
+                gen_state = gen_state.cpu().to(torch.uint8)
+
+            gen.set_state(gen_state)
             start = st["epoch"]
             truncate_csv(curve_file, start)
             print(f"    resuming trial {tag} at epoch {start}", flush=True)

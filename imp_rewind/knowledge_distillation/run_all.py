@@ -94,7 +94,7 @@ class Runner:
             self.say(f"SKIP (already done) {job['id']}")
             return True
         for attempt in range(1, self.args.retries + 2):
-            st.update(state="running", attempts=st["attempts"] + 1,
+            st.update(state="running", attempts=st.get("attempts", 0) + 1,
                       started=f"{datetime.now():%Y-%m-%d %H:%M:%S}")
             self.save_status()
             self.say(f"START {job['id']} (attempt {attempt}) -> log {job['log']}")

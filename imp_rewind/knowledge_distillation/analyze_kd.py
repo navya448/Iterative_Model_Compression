@@ -261,8 +261,22 @@ def section_ce_vs_kd(R, Tr, out, S, n_boot, rng):
                                          hi=ci[k][1] if ci else np.nan))
     P = pd.DataFrame(pair_rows)
     P.to_csv(os.path.join(out, "ce_vs_kd_rounds.csv"), index=False)
+
     Q = pd.DataFrame(par_rows)
     Q.to_csv(os.path.join(out, "ce_vs_kd_params.csv"), index=False)
+
+    if Q.empty:
+        S.append(
+            "No valid CE vs KD parameter fits yet. "
+            "More completed rewind trials are needed.\n"
+        )
+        return
+
+    if P.empty:
+        S.append(
+            "No paired CE vs KD rounds are available yet.\n"
+        )
+        return
 
     P["d_acc_tmin"] = P["acc_tmin_kd"] - P["acc_tmin_ce"]
     summ = P.groupby("setting").agg(paired_rounds=("round", "size"),
@@ -421,8 +435,21 @@ def section_transfer(R, Tr, runs, out, S, method="kd"):
                                           t_hat=arr[j] if np.ndim(arr) else np.nan,
                                           own_fit_is_in_sample=len(s_runs) < 2))
     P = pd.DataFrame(pred_rows)
-    P.to_csv(os.path.join(out, f"transfer_predictions_{method}.csv"), index=False)
+
+    P.to_csv(
+        os.path.join(out, f"transfer_predictions_{method}.csv"),
+        index=False
+    )
+
+    if P.empty:
+        S.append(
+            "Transfer analysis skipped: insufficient valid fitted "
+            "models across settings. More completed experiments are needed.\n"
+        )
+        return
+
     rows = []
+
     for (v, pname), g in P.groupby(["variant", "predictor"]):
         g = g[g["t_hat"].notna()]
         rows.append(dict(variant=v, predictor=pname, **t_scores(g)))

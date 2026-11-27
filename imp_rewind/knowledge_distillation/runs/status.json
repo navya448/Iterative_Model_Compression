@@ -1,0 +1,215 @@
+{
+  "updated": "2026-11-27 14:54:59",
+  "jobs": {
+    "prepare:cifar10": {
+      "state": "done",
+      "attempts": 5,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\prepare_cifar10.log",
+      "started": "2026-11-27 14:52:49",
+      "minutes": 0.1,
+      "finished": "2026-11-27 14:52:51"
+    },
+    "dense:cifar10_resnet20:seed1": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet20_seed1.log",
+      "started": "2026-11-19 15:18:58",
+      "minutes": 38.1,
+      "finished": "2026-11-19 15:57:01"
+    },
+    "imp:cifar10_resnet20:seed1:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet20_seed1_kd.log",
+      "started": "2026-11-19 15:57:01",
+      "minutes": 578.5,
+      "finished": "2026-11-20 01:35:31"
+    },
+    "imp:cifar10_resnet20:seed1:ce": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet20_seed1_ce.log",
+      "started": "2026-11-20 01:35:33",
+      "minutes": 756.0,
+      "finished": "2026-11-20 14:11:31"
+    },
+    "dense:cifar10_resnet20:seed2": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet20_seed2.log",
+      "started": "2026-11-20 14:11:33",
+      "minutes": 39.5,
+      "finished": "2026-11-20 14:51:06"
+    },
+    "imp:cifar10_resnet20:seed2:kd": {
+      "state": "done",
+      "attempts": 2,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet20_seed2_kd.log",
+      "started": "2026-11-21 12:09:34",
+      "minutes": 1867.0,
+      "exit_code": 1,
+      "finished": "2026-11-21 21:59:03"
+    },
+    "imp:cifar10_resnet20:seed2:ce": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet20_seed2_ce.log",
+      "started": "2026-11-21 21:59:06",
+      "minutes": 565.9,
+      "finished": "2026-11-22 07:25:03"
+    },
+    "dense:cifar10_resnet20:seed3": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet20_seed3.log",
+      "started": "2026-11-22 07:25:06",
+      "minutes": 39.5,
+      "finished": "2026-11-22 08:04:34"
+    },
+    "imp:cifar10_resnet20:seed3:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet20_seed3_kd.log",
+      "started": "2026-11-22 08:04:34",
+      "minutes": 880.8,
+      "finished": "2026-11-22 22:45:20"
+    },
+    "imp:cifar10_resnet20:seed3:ce": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet20_seed3_ce.log",
+      "started": "2026-11-22 22:45:26",
+      "minutes": 676.0,
+      "finished": "2026-11-23 10:01:28"
+    },
+    "dense:cifar10_resnet32:seed1": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet32_seed1.log",
+      "started": "2026-11-23 10:01:36",
+      "minutes": 61.8,
+      "finished": "2026-11-23 11:03:24"
+    },
+    "imp:cifar10_resnet32:seed1:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet32_seed1_kd.log",
+      "started": "2026-11-23 11:03:24",
+      "minutes": 405.9,
+      "finished": "2026-11-23 17:49:16"
+    },
+    "dense:cifar10_resnet44:seed1": {
+      "state": "done",
+      "attempts": 4,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet44_seed1.log",
+      "started": "2026-11-25 12:21:10",
+      "minutes": 47.7,
+      "exit_code": 1073807364,
+      "finished": "2026-11-25 12:29:16"
+    },
+    "imp:cifar10_resnet44:seed1:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet44_seed1_kd.log",
+      "started": "2026-11-25 12:29:16",
+      "minutes": 253.4,
+      "finished": "2026-11-25 16:42:43"
+    },
+    "dense:cifar10_vgg11:seed1": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_vgg11_seed1.log",
+      "started": "2026-11-25 16:42:54",
+      "minutes": 19.2,
+      "finished": "2026-11-25 17:02:05"
+    },
+    "imp:cifar10_vgg11:seed1:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_vgg11_seed1_kd.log",
+      "started": "2026-11-25 17:02:05",
+      "minutes": 92.1,
+      "finished": "2026-11-25 18:34:09"
+    },
+    "dense:cifar10_resnet56:seed1": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet56_seed1.log",
+      "started": "2026-11-25 18:34:19",
+      "minutes": 50.4,
+      "finished": "2026-11-25 19:24:40"
+    },
+    "imp:cifar10_resnet56:seed1:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet56_seed1_kd.log",
+      "started": "2026-11-25 19:24:40",
+      "minutes": 701.3,
+      "finished": "2026-11-26 07:05:59"
+    },
+    "dense:cifar10_resnet32:seed2": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet32_seed2.log",
+      "started": "2026-11-26 07:06:09",
+      "minutes": 29.5,
+      "finished": "2026-11-26 07:35:39"
+    },
+    "imp:cifar10_resnet32:seed2:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet32_seed2_kd.log",
+      "started": "2026-11-26 07:35:39",
+      "minutes": 440.4,
+      "finished": "2026-11-26 14:56:02"
+    },
+    "dense:cifar10_resnet44:seed2": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet44_seed2.log",
+      "started": "2026-11-26 14:56:11",
+      "minutes": 14.5,
+      "finished": "2026-11-26 15:10:40"
+    },
+    "imp:cifar10_resnet44:seed2:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet44_seed2_kd.log",
+      "started": "2026-11-26 15:10:40",
+      "minutes": 160.9,
+      "finished": "2026-11-26 17:51:32"
+    },
+    "dense:cifar10_vgg11:seed2": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_vgg11_seed2.log",
+      "started": "2026-11-26 17:51:41",
+      "minutes": 7.0,
+      "finished": "2026-11-26 17:58:44"
+    },
+    "imp:cifar10_vgg11:seed2:kd": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_vgg11_seed2_kd.log",
+      "started": "2026-11-26 17:58:44",
+      "minutes": 35.7,
+      "finished": "2026-11-26 18:34:25"
+    },
+    "dense:cifar10_resnet56:seed2": {
+      "state": "done",
+      "attempts": 1,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\dense_cifar10_resnet56_seed2.log",
+      "started": "2026-11-26 18:34:34",
+      "minutes": 18.6,
+      "finished": "2026-11-26 18:53:09"
+    },
+    "imp:cifar10_resnet56:seed2:kd": {
+      "state": "running",
+      "attempts": 4,
+      "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet56_seed2_kd.log",
+      "started": "2026-11-27 14:54:59",
+      "minutes": 0.4,
+      "exit_code": 1
+    }
+  }
+}

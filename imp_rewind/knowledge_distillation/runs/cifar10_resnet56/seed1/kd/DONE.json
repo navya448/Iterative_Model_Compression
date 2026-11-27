@@ -1,0 +1,19 @@
+{
+  "status": "stopped_unrecoverable",
+  "rounds": 9,
+  "fingerprint": {
+    "dataset": "cifar10",
+    "model": "resnet56",
+    "seed": 1,
+    "method": "kd",
+    "T": 80,
+    "prune_frac": 0.2,
+    "rel_tol": 0.055,
+    "t_min": 2,
+    "resolution": 2,
+    "probe_frac": 0.82,
+    "kd_T": 4.0,
+    "kd_lambda": 0.9,
+    "train_limit": null
+  }
+}

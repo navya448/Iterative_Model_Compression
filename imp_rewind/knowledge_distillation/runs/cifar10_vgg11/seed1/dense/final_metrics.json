@@ -1,0 +1,17 @@
+{
+  "fingerprint": {
+    "dataset": "cifar10",
+    "model": "vgg11",
+    "seed": 1,
+    "epochs": 80,
+    "lr": 0.05,
+    "train_limit": null
+  },
+  "epochs": 80,
+  "val_loss": 0.42464542388916016,
+  "val_acc": 90.70000052452087,
+  "train_loss": 0.0035901344381272793,
+  "train_acc": 99.88999962806702,
+  "test_loss": 0.4717971086502075,
+  "test_acc": 90.20999670028687
+}

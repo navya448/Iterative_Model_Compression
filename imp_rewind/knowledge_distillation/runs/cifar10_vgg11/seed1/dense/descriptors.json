@@ -1,0 +1,20 @@
+{
+  "dataset": "cifar10",
+  "model": "vgg11",
+  "seed": 1,
+  "n_classes": 10,
+  "n_train": 45000,
+  "n_params": 9228362,
+  "n_prunable": 9217728,
+  "n_conv_layers": 8,
+  "conv_macs": 152764416.0,
+  "max_width": 512,
+  "dense_val_err": 9.299999475479126,
+  "dense_test_err": 9.790003299713135,
+  "chance_err": 90.0,
+  "teacher_val_entropy": 0.08543793857097626,
+  "teacher_val_nll": 0.42464542388916016,
+  "z_overparam": 5.322221375589424,
+  "z_difficulty": -2.2697953265711504,
+  "z_log_depth": 2.0794415416798357
+}

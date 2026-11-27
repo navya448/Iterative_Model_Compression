@@ -1,0 +1,443 @@
+[2026-11-19 15:18:56] run_all.py: 26 jobs, runs in C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs, data in C:\Users\nj255\major project\imp_rewind\data
+[2026-11-19 15:18:56] --- job 1/26 ---
+[2026-11-19 15:18:56] START prepare:cifar10 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\prepare_cifar10.log
+[2026-11-19 15:18:58] DONE  prepare:cifar10 in 0.0 min
+[2026-11-19 15:18:58] --- job 2/26 ---
+[2026-11-19 15:18:58] START dense:cifar10_resnet20:seed1 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet20_seed1.log
+[2026-11-19 15:57:01] DONE  dense:cifar10_resnet20:seed1 in 38.1 min
+[2026-11-19 15:57:01] --- job 3/26 ---
+[2026-11-19 15:57:01] START imp:cifar10_resnet20:seed1:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet20_seed1_kd.log
+[2026-11-20 01:35:31] DONE  imp:cifar10_resnet20:seed1:kd in 578.5 min
+[2026-11-20 01:35:31] Refreshing analysis ...
+[2026-11-20 01:35:33] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-20 01:35:33] --- job 4/26 ---
+[2026-11-20 01:35:33] START imp:cifar10_resnet20:seed1:ce (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet20_seed1_ce.log
+[2026-11-20 14:11:31] DONE  imp:cifar10_resnet20:seed1:ce in 756.0 min
+[2026-11-20 14:11:31] Refreshing analysis ...
+[2026-11-20 14:11:33] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-20 14:11:33] --- job 5/26 ---
+[2026-11-20 14:11:33] START dense:cifar10_resnet20:seed2 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet20_seed2.log
+[2026-11-20 14:51:06] DONE  dense:cifar10_resnet20:seed2 in 39.5 min
+[2026-11-20 14:51:06] --- job 6/26 ---
+[2026-11-20 14:51:06] START imp:cifar10_resnet20:seed2:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet20_seed2_kd.log
+[2026-11-21 12:08:34] FAIL  imp:cifar10_resnet20:seed2:kd (exit 1) after 1277.5 min. Last lines of C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet20_seed2_kd.log:
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 383, in trial
+    meta = run_trial(ctx, new_mask, rnd, t, rdir, teacher)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 226, in run_trial
+    run_loss, run_acc, gnorm = train_one_epoch(
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 556, in train_one_epoch
+    THROTTLE.tick()
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 100, in tick
+    torch.cuda.synchronize()
+  File "C:\Users\nj255\AppData\Roaming\Python\Python39\site-packages\torch\cuda\__init__.py", line 1085, in synchronize
+    return torch._C._cuda_synchronize()
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[2026-11-21 12:08:34]       retrying in 60 s (resumes where it stopped)
+[2026-11-21 12:09:34] START imp:cifar10_resnet20:seed2:kd (attempt 2) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet20_seed2_kd.log
+[2026-11-21 21:59:03] DONE  imp:cifar10_resnet20:seed2:kd in 589.5 min
+[2026-11-21 21:59:03] Refreshing analysis ...
+[2026-11-21 21:59:06] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-21 21:59:06] --- job 7/26 ---
+[2026-11-21 21:59:06] START imp:cifar10_resnet20:seed2:ce (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet20_seed2_ce.log
+[2026-11-22 07:25:03] DONE  imp:cifar10_resnet20:seed2:ce in 565.9 min
+[2026-11-22 07:25:03] Refreshing analysis ...
+[2026-11-22 07:25:06] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-22 07:25:06] --- job 8/26 ---
+[2026-11-22 07:25:06] START dense:cifar10_resnet20:seed3 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet20_seed3.log
+[2026-11-22 08:04:34] DONE  dense:cifar10_resnet20:seed3 in 39.5 min
+[2026-11-22 08:04:34] --- job 9/26 ---
+[2026-11-22 08:04:34] START imp:cifar10_resnet20:seed3:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet20_seed3_kd.log
+[2026-11-22 22:45:20] DONE  imp:cifar10_resnet20:seed3:kd in 880.8 min
+[2026-11-22 22:45:20] Refreshing analysis ...
+[2026-11-22 22:45:26] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-22 22:45:26] --- job 10/26 ---
+[2026-11-22 22:45:26] START imp:cifar10_resnet20:seed3:ce (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet20_seed3_ce.log
+[2026-11-23 10:01:28] DONE  imp:cifar10_resnet20:seed3:ce in 676.0 min
+[2026-11-23 10:01:28] Refreshing analysis ...
+[2026-11-23 10:01:36] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-23 10:01:36] --- job 11/26 ---
+[2026-11-23 10:01:36] START dense:cifar10_resnet32:seed1 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet32_seed1.log
+[2026-11-23 11:03:24] DONE  dense:cifar10_resnet32:seed1 in 61.8 min
+[2026-11-23 11:03:24] --- job 12/26 ---
+[2026-11-23 11:03:24] START imp:cifar10_resnet32:seed1:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet32_seed1_kd.log
+[2026-11-23 17:49:16] DONE  imp:cifar10_resnet32:seed1:kd in 405.9 min
+[2026-11-23 17:49:16] Refreshing analysis ...
+[2026-11-23 17:49:26] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-23 17:49:26] --- job 13/26 ---
+[2026-11-23 17:49:26] START dense:cifar10_resnet44:seed1 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet44_seed1.log
+[2026-11-23 18:03:22] FAIL  dense:cifar10_resnet44:seed1 (exit 1) after 13.9 min. Last lines of C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet44_seed1.log:
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 121, in cmd_dense
+    run_loss, run_acc, gnorm = train_one_epoch(model, data, opt, epoch, gen, cfg)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 536, in train_one_epoch
+    for x, y in data.train_batches(generator):
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 302, in train_batches
+    yield augment(self.x_train[idx], generator, self.flip), self.y_train[idx]
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 313, in augment
+    return crop_flip(x, ix, iy, fl)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 318, in crop_flip
+    ix, iy, flip = ix.to(dev), iy.to(dev), flip.to(dev)
+torch.AcceleratorError: CUDA error: unknown error
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[2026-11-23 18:03:22]       retrying in 60 s (resumes where it stopped)
+[2026-11-23 18:04:22] START dense:cifar10_resnet44:seed1 (attempt 2) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet44_seed1.log
+[2026-11-23 18:30:07] FAIL  dense:cifar10_resnet44:seed1 (exit 1073807364) after 25.7 min. Last lines of C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet44_seed1.log:
+[dense cifar10/resnet44/s1] epoch  47/80 | lr 0.0100 | train 0.047/98.60% | val 0.269/91.74%
+[dense cifar10/resnet44/s1] epoch  48/80 | lr 0.0100 | train 0.044/98.68% | val 0.269/91.98%
+[dense cifar10/resnet44/s1] epoch  49/80 | lr 0.0100 | train 0.043/98.56% | val 0.276/92.08%
+[dense cifar10/resnet44/s1] epoch  50/80 | lr 0.0100 | train 0.039/98.76% | val 0.280/92.22%
+[dense cifar10/resnet44/s1] epoch  51/80 | lr 0.0100 | train 0.038/98.91% | val 0.291/91.72%
+[dense cifar10/resnet44/s1] epoch  52/80 | lr 0.0100 | train 0.035/98.97% | val 0.288/91.84%
+[dense cifar10/resnet44/s1] epoch  53/80 | lr 0.0100 | train 0.031/99.07% | val 0.288/92.04%
+[dense cifar10/resnet44/s1] epoch  54/80 | lr 0.0100 | train 0.030/99.16% | val 0.291/91.76%
+[dense cifar10/resnet44/s1] epoch  55/80 | lr 0.0100 | train 0.029/99.11% | val 0.296/92.04%
+[dense cifar10/resnet44/s1] epoch  56/80 | lr 0.0100 | train 0.027/99.27% | val 0.298/91.98%
+[dense cifar10/resnet44/s1] epoch  57/80 | lr 0.0100 | train 0.024/99.28% | val 0.292/92.16%
+[dense cifar10/resnet44/s1] epoch  58/80 | lr 0.0100 | train 0.025/99.23% | val 0.301/91.90%
+[dense cifar10/resnet44/s1] epoch  59/80 | lr 0.0100 | train 0.025/99.30% | val 0.312/92.14%
+[dense cifar10/resnet44/s1] epoch  60/80 | lr 0.0100 | train 0.023/99.31% | val 0.320/91.86%
+[dense cifar10/resnet44/s1] epoch  61/80 | lr 0.0010 | train 0.020/99.46% | val 0.315/91.90%
+
+[2026-11-23 18:30:07]       retrying in 60 s (resumes where it stopped)
+[2026-11-25 12:17:04] run_all.py: 26 jobs, runs in C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs, data in C:\Users\nj255\major project\imp_rewind\data
+[2026-11-25 12:17:04] --- job 1/26 ---
+[2026-11-25 12:17:04] START prepare:cifar10 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\prepare_cifar10.log
+[2026-11-25 12:17:08] DONE  prepare:cifar10 in 0.1 min
+[2026-11-25 12:17:08] --- job 2/26 ---
+[2026-11-25 12:17:08] SKIP (already done) dense:cifar10_resnet20:seed1
+[2026-11-25 12:17:08] --- job 3/26 ---
+[2026-11-25 12:17:08] SKIP (already done) imp:cifar10_resnet20:seed1:kd
+[2026-11-25 12:17:08] Refreshing analysis ...
+[2026-11-25 12:17:17] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:17:17] --- job 4/26 ---
+[2026-11-25 12:17:17] SKIP (already done) imp:cifar10_resnet20:seed1:ce
+[2026-11-25 12:17:17] Refreshing analysis ...
+[2026-11-25 12:17:26] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:17:26] --- job 5/26 ---
+[2026-11-25 12:17:26] SKIP (already done) dense:cifar10_resnet20:seed2
+[2026-11-25 12:17:26] --- job 6/26 ---
+[2026-11-25 12:17:26] SKIP (already done) imp:cifar10_resnet20:seed2:kd
+[2026-11-25 12:17:26] Refreshing analysis ...
+[2026-11-25 12:17:35] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:17:35] --- job 7/26 ---
+[2026-11-25 12:17:35] SKIP (already done) imp:cifar10_resnet20:seed2:ce
+[2026-11-25 12:17:35] Refreshing analysis ...
+[2026-11-25 12:17:44] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:17:44] --- job 8/26 ---
+[2026-11-25 12:17:44] SKIP (already done) dense:cifar10_resnet20:seed3
+[2026-11-25 12:17:44] --- job 9/26 ---
+[2026-11-25 12:17:44] SKIP (already done) imp:cifar10_resnet20:seed3:kd
+[2026-11-25 12:17:44] Refreshing analysis ...
+[2026-11-25 12:17:52] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:17:52] --- job 10/26 ---
+[2026-11-25 12:17:52] SKIP (already done) imp:cifar10_resnet20:seed3:ce
+[2026-11-25 12:17:52] Refreshing analysis ...
+[2026-11-25 12:18:01] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:18:01] --- job 11/26 ---
+[2026-11-25 12:18:01] SKIP (already done) dense:cifar10_resnet32:seed1
+[2026-11-25 12:18:01] --- job 12/26 ---
+[2026-11-25 12:18:01] SKIP (already done) imp:cifar10_resnet32:seed1:kd
+[2026-11-25 12:18:01] Refreshing analysis ...
+[2026-11-25 12:18:10] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:18:10] --- job 13/26 ---
+[2026-11-25 12:18:10] START dense:cifar10_resnet44:seed1 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet44_seed1.log
+[2026-11-25 12:19:54] Interrupted. Rerun the same command to continue where it stopped.
+[2026-11-25 12:20:08] run_all.py: 26 jobs, runs in C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs, data in C:\Users\nj255\major project\imp_rewind\data
+[2026-11-25 12:20:08] --- job 1/26 ---
+[2026-11-25 12:20:08] START prepare:cifar10 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\prepare_cifar10.log
+[2026-11-25 12:20:10] DONE  prepare:cifar10 in 0.0 min
+[2026-11-25 12:20:10] --- job 2/26 ---
+[2026-11-25 12:20:10] SKIP (already done) dense:cifar10_resnet20:seed1
+[2026-11-25 12:20:10] --- job 3/26 ---
+[2026-11-25 12:20:10] SKIP (already done) imp:cifar10_resnet20:seed1:kd
+[2026-11-25 12:20:10] Refreshing analysis ...
+[2026-11-25 12:20:18] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:20:18] --- job 4/26 ---
+[2026-11-25 12:20:18] SKIP (already done) imp:cifar10_resnet20:seed1:ce
+[2026-11-25 12:20:18] Refreshing analysis ...
+[2026-11-25 12:20:27] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:20:27] --- job 5/26 ---
+[2026-11-25 12:20:27] SKIP (already done) dense:cifar10_resnet20:seed2
+[2026-11-25 12:20:27] --- job 6/26 ---
+[2026-11-25 12:20:27] SKIP (already done) imp:cifar10_resnet20:seed2:kd
+[2026-11-25 12:20:27] Refreshing analysis ...
+[2026-11-25 12:20:35] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:20:35] --- job 7/26 ---
+[2026-11-25 12:20:35] SKIP (already done) imp:cifar10_resnet20:seed2:ce
+[2026-11-25 12:20:35] Refreshing analysis ...
+[2026-11-25 12:20:44] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:20:44] --- job 8/26 ---
+[2026-11-25 12:20:44] SKIP (already done) dense:cifar10_resnet20:seed3
+[2026-11-25 12:20:44] --- job 9/26 ---
+[2026-11-25 12:20:44] SKIP (already done) imp:cifar10_resnet20:seed3:kd
+[2026-11-25 12:20:44] Refreshing analysis ...
+[2026-11-25 12:20:52] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:20:52] --- job 10/26 ---
+[2026-11-25 12:20:52] SKIP (already done) imp:cifar10_resnet20:seed3:ce
+[2026-11-25 12:20:52] Refreshing analysis ...
+[2026-11-25 12:21:01] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:21:01] --- job 11/26 ---
+[2026-11-25 12:21:01] SKIP (already done) dense:cifar10_resnet32:seed1
+[2026-11-25 12:21:01] --- job 12/26 ---
+[2026-11-25 12:21:01] SKIP (already done) imp:cifar10_resnet32:seed1:kd
+[2026-11-25 12:21:01] Refreshing analysis ...
+[2026-11-25 12:21:10] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 12:21:10] --- job 13/26 ---
+[2026-11-25 12:21:10] START dense:cifar10_resnet44:seed1 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet44_seed1.log
+[2026-11-25 12:29:16] DONE  dense:cifar10_resnet44:seed1 in 8.1 min
+[2026-11-25 12:29:16] --- job 14/26 ---
+[2026-11-25 12:29:16] START imp:cifar10_resnet44:seed1:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet44_seed1_kd.log
+[2026-11-25 16:42:43] DONE  imp:cifar10_resnet44:seed1:kd in 253.4 min
+[2026-11-25 16:42:43] Refreshing analysis ...
+[2026-11-25 16:42:54] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 16:42:54] --- job 15/26 ---
+[2026-11-25 16:42:54] START dense:cifar10_vgg11:seed1 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_vgg11_seed1.log
+[2026-11-25 17:02:05] DONE  dense:cifar10_vgg11:seed1 in 19.2 min
+[2026-11-25 17:02:05] --- job 16/26 ---
+[2026-11-25 17:02:05] START imp:cifar10_vgg11:seed1:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_vgg11_seed1_kd.log
+[2026-11-25 18:34:09] DONE  imp:cifar10_vgg11:seed1:kd in 92.1 min
+[2026-11-25 18:34:09] Refreshing analysis ...
+[2026-11-25 18:34:19] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-25 18:34:19] --- job 17/26 ---
+[2026-11-25 18:34:19] START dense:cifar10_resnet56:seed1 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet56_seed1.log
+[2026-11-25 19:24:40] DONE  dense:cifar10_resnet56:seed1 in 50.4 min
+[2026-11-25 19:24:40] --- job 18/26 ---
+[2026-11-25 19:24:40] START imp:cifar10_resnet56:seed1:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet56_seed1_kd.log
+[2026-11-26 07:05:59] DONE  imp:cifar10_resnet56:seed1:kd in 701.3 min
+[2026-11-26 07:05:59] Refreshing analysis ...
+[2026-11-26 07:06:09] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-26 07:06:09] --- job 19/26 ---
+[2026-11-26 07:06:09] START dense:cifar10_resnet32:seed2 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet32_seed2.log
+[2026-11-26 07:35:39] DONE  dense:cifar10_resnet32:seed2 in 29.5 min
+[2026-11-26 07:35:39] --- job 20/26 ---
+[2026-11-26 07:35:39] START imp:cifar10_resnet32:seed2:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet32_seed2_kd.log
+[2026-11-26 14:56:02] DONE  imp:cifar10_resnet32:seed2:kd in 440.4 min
+[2026-11-26 14:56:02] Refreshing analysis ...
+[2026-11-26 14:56:11] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-26 14:56:11] --- job 21/26 ---
+[2026-11-26 14:56:11] START dense:cifar10_resnet44:seed2 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet44_seed2.log
+[2026-11-26 15:10:40] DONE  dense:cifar10_resnet44:seed2 in 14.5 min
+[2026-11-26 15:10:40] --- job 22/26 ---
+[2026-11-26 15:10:40] START imp:cifar10_resnet44:seed2:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet44_seed2_kd.log
+[2026-11-26 17:51:32] DONE  imp:cifar10_resnet44:seed2:kd in 160.9 min
+[2026-11-26 17:51:32] Refreshing analysis ...
+[2026-11-26 17:51:41] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-26 17:51:41] --- job 23/26 ---
+[2026-11-26 17:51:41] START dense:cifar10_vgg11:seed2 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_vgg11_seed2.log
+[2026-11-26 17:58:44] DONE  dense:cifar10_vgg11:seed2 in 7.0 min
+[2026-11-26 17:58:44] --- job 24/26 ---
+[2026-11-26 17:58:44] START imp:cifar10_vgg11:seed2:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_vgg11_seed2_kd.log
+[2026-11-26 18:34:25] DONE  imp:cifar10_vgg11:seed2:kd in 35.7 min
+[2026-11-26 18:34:25] Refreshing analysis ...
+[2026-11-26 18:34:34] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-26 18:34:34] --- job 25/26 ---
+[2026-11-26 18:34:34] START dense:cifar10_resnet56:seed2 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\dense_cifar10_resnet56_seed2.log
+[2026-11-26 18:53:09] DONE  dense:cifar10_resnet56:seed2 in 18.6 min
+[2026-11-26 18:53:09] --- job 26/26 ---
+[2026-11-26 18:53:09] START imp:cifar10_resnet56:seed2:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet56_seed2_kd.log
+[2026-11-27 14:45:29] run_all.py: 26 jobs, runs in C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs, data in C:\Users\nj255\major project\imp_rewind\data
+[2026-11-27 14:45:29] --- job 1/26 ---
+[2026-11-27 14:45:29] START prepare:cifar10 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\prepare_cifar10.log
+[2026-11-27 14:45:32] DONE  prepare:cifar10 in 0.0 min
+[2026-11-27 14:45:32] --- job 2/26 ---
+[2026-11-27 14:45:32] SKIP (already done) dense:cifar10_resnet20:seed1
+[2026-11-27 14:45:32] --- job 3/26 ---
+[2026-11-27 14:45:32] SKIP (already done) imp:cifar10_resnet20:seed1:kd
+[2026-11-27 14:45:32] Refreshing analysis ...
+[2026-11-27 14:45:42] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:45:42] --- job 4/26 ---
+[2026-11-27 14:45:42] SKIP (already done) imp:cifar10_resnet20:seed1:ce
+[2026-11-27 14:45:42] Refreshing analysis ...
+[2026-11-27 14:45:53] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:45:53] --- job 5/26 ---
+[2026-11-27 14:45:53] SKIP (already done) dense:cifar10_resnet20:seed2
+[2026-11-27 14:45:53] --- job 6/26 ---
+[2026-11-27 14:45:53] SKIP (already done) imp:cifar10_resnet20:seed2:kd
+[2026-11-27 14:45:53] Refreshing analysis ...
+[2026-11-27 14:46:03] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:46:03] --- job 7/26 ---
+[2026-11-27 14:46:03] SKIP (already done) imp:cifar10_resnet20:seed2:ce
+[2026-11-27 14:46:03] Refreshing analysis ...
+[2026-11-27 14:46:13] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:46:13] --- job 8/26 ---
+[2026-11-27 14:46:13] SKIP (already done) dense:cifar10_resnet20:seed3
+[2026-11-27 14:46:13] --- job 9/26 ---
+[2026-11-27 14:46:13] SKIP (already done) imp:cifar10_resnet20:seed3:kd
+[2026-11-27 14:46:13] Refreshing analysis ...
+[2026-11-27 14:46:24] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:46:24] --- job 10/26 ---
+[2026-11-27 14:46:24] SKIP (already done) imp:cifar10_resnet20:seed3:ce
+[2026-11-27 14:46:24] Refreshing analysis ...
+[2026-11-27 14:46:34] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:46:34] --- job 11/26 ---
+[2026-11-27 14:46:34] SKIP (already done) dense:cifar10_resnet32:seed1
+[2026-11-27 14:46:34] --- job 12/26 ---
+[2026-11-27 14:46:34] SKIP (already done) imp:cifar10_resnet32:seed1:kd
+[2026-11-27 14:46:34] Refreshing analysis ...
+[2026-11-27 14:46:44] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:46:44] --- job 13/26 ---
+[2026-11-27 14:46:44] SKIP (already done) dense:cifar10_resnet44:seed1
+[2026-11-27 14:46:44] --- job 14/26 ---
+[2026-11-27 14:46:44] SKIP (already done) imp:cifar10_resnet44:seed1:kd
+[2026-11-27 14:46:44] Refreshing analysis ...
+[2026-11-27 14:46:54] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:46:54] --- job 15/26 ---
+[2026-11-27 14:46:54] SKIP (already done) dense:cifar10_vgg11:seed1
+[2026-11-27 14:46:54] --- job 16/26 ---
+[2026-11-27 14:46:54] SKIP (already done) imp:cifar10_vgg11:seed1:kd
+[2026-11-27 14:46:54] Refreshing analysis ...
+[2026-11-27 14:47:04] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:47:04] --- job 17/26 ---
+[2026-11-27 14:47:04] SKIP (already done) dense:cifar10_resnet56:seed1
+[2026-11-27 14:47:04] --- job 18/26 ---
+[2026-11-27 14:47:04] SKIP (already done) imp:cifar10_resnet56:seed1:kd
+[2026-11-27 14:47:04] Refreshing analysis ...
+[2026-11-27 14:47:14] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:47:14] --- job 19/26 ---
+[2026-11-27 14:47:14] SKIP (already done) dense:cifar10_resnet32:seed2
+[2026-11-27 14:47:14] --- job 20/26 ---
+[2026-11-27 14:47:14] SKIP (already done) imp:cifar10_resnet32:seed2:kd
+[2026-11-27 14:47:14] Refreshing analysis ...
+[2026-11-27 14:47:25] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:47:25] --- job 21/26 ---
+[2026-11-27 14:47:25] SKIP (already done) dense:cifar10_resnet44:seed2
+[2026-11-27 14:47:25] --- job 22/26 ---
+[2026-11-27 14:47:25] SKIP (already done) imp:cifar10_resnet44:seed2:kd
+[2026-11-27 14:47:25] Refreshing analysis ...
+[2026-11-27 14:47:35] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:47:35] --- job 23/26 ---
+[2026-11-27 14:47:35] SKIP (already done) dense:cifar10_vgg11:seed2
+[2026-11-27 14:47:35] --- job 24/26 ---
+[2026-11-27 14:47:35] SKIP (already done) imp:cifar10_vgg11:seed2:kd
+[2026-11-27 14:47:35] Refreshing analysis ...
+[2026-11-27 14:47:44] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:47:44] --- job 25/26 ---
+[2026-11-27 14:47:44] SKIP (already done) dense:cifar10_resnet56:seed2
+[2026-11-27 14:47:44] --- job 26/26 ---
+[2026-11-27 14:47:44] START imp:cifar10_resnet56:seed2:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet56_seed2_kd.log
+[2026-11-27 14:47:57] FAIL  imp:cifar10_resnet56:seed2:kd (exit 1) after 0.2 min. Last lines of C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet56_seed2_kd.log:
+Round 6: sparsity 73.8% | d_flops 0.322 | d_min 0.125 | D_acc 1.14 | D_kl 0.0759
+    reusing trial t002: val acc 92.48%
+    reusing trial t066: val acc 91.78%
+Traceback (most recent call last):
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 488, in <module>
+    main()
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 484, in main
+    {"prepare": cmd_prepare, "dense": cmd_dense, "imp": cmd_imp}[args.cmd](args)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 402, in cmd_imp
+    ok_m = trial(mid)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 383, in trial
+    meta = run_trial(ctx, new_mask, rnd, t, rdir, teacher)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 218, in run_trial
+    gen.set_state(st["gen"])
+TypeError: RNG state must be a torch.ByteTensor
+
+[2026-11-27 14:47:57]       retrying in 60 s (resumes where it stopped)
+[2026-11-27 14:48:57] START imp:cifar10_resnet56:seed2:kd (attempt 2) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet56_seed2_kd.log
+[2026-11-27 14:49:09] FAIL  imp:cifar10_resnet56:seed2:kd (exit 1) after 0.2 min. Last lines of C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet56_seed2_kd.log:
+Round 6: sparsity 73.8% | d_flops 0.322 | d_min 0.125 | D_acc 1.14 | D_kl 0.0759
+    reusing trial t002: val acc 92.48%
+    reusing trial t066: val acc 91.78%
+Traceback (most recent call last):
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 488, in <module>
+    main()
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 484, in main
+    {"prepare": cmd_prepare, "dense": cmd_dense, "imp": cmd_imp}[args.cmd](args)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 402, in cmd_imp
+    ok_m = trial(mid)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 383, in trial
+    meta = run_trial(ctx, new_mask, rnd, t, rdir, teacher)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 218, in run_trial
+    gen.set_state(st["gen"])
+TypeError: RNG state must be a torch.ByteTensor
+
+[2026-11-27 14:49:09]       retrying in 60 s (resumes where it stopped)
+[2026-11-27 14:49:30] Interrupted. Rerun the same command to continue where it stopped.
+[2026-11-27 14:52:49] run_all.py: 26 jobs, runs in C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs, data in C:\Users\nj255\major project\imp_rewind\data
+[2026-11-27 14:52:49] --- job 1/26 ---
+[2026-11-27 14:52:49] START prepare:cifar10 (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\prepare_cifar10.log
+[2026-11-27 14:52:51] DONE  prepare:cifar10 in 0.0 min
+[2026-11-27 14:52:51] --- job 2/26 ---
+[2026-11-27 14:52:51] SKIP (already done) dense:cifar10_resnet20:seed1
+[2026-11-27 14:52:51] --- job 3/26 ---
+[2026-11-27 14:52:51] SKIP (already done) imp:cifar10_resnet20:seed1:kd
+[2026-11-27 14:52:51] Refreshing analysis ...
+[2026-11-27 14:53:01] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:53:01] --- job 4/26 ---
+[2026-11-27 14:53:01] SKIP (already done) imp:cifar10_resnet20:seed1:ce
+[2026-11-27 14:53:01] Refreshing analysis ...
+[2026-11-27 14:53:10] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:53:10] --- job 5/26 ---
+[2026-11-27 14:53:10] SKIP (already done) dense:cifar10_resnet20:seed2
+[2026-11-27 14:53:10] --- job 6/26 ---
+[2026-11-27 14:53:10] SKIP (already done) imp:cifar10_resnet20:seed2:kd
+[2026-11-27 14:53:10] Refreshing analysis ...
+[2026-11-27 14:53:20] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:53:20] --- job 7/26 ---
+[2026-11-27 14:53:20] SKIP (already done) imp:cifar10_resnet20:seed2:ce
+[2026-11-27 14:53:20] Refreshing analysis ...
+[2026-11-27 14:53:30] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:53:30] --- job 8/26 ---
+[2026-11-27 14:53:30] SKIP (already done) dense:cifar10_resnet20:seed3
+[2026-11-27 14:53:30] --- job 9/26 ---
+[2026-11-27 14:53:30] SKIP (already done) imp:cifar10_resnet20:seed3:kd
+[2026-11-27 14:53:30] Refreshing analysis ...
+[2026-11-27 14:53:40] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:53:40] --- job 10/26 ---
+[2026-11-27 14:53:40] SKIP (already done) imp:cifar10_resnet20:seed3:ce
+[2026-11-27 14:53:40] Refreshing analysis ...
+[2026-11-27 14:53:50] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:53:50] --- job 11/26 ---
+[2026-11-27 14:53:50] SKIP (already done) dense:cifar10_resnet32:seed1
+[2026-11-27 14:53:50] --- job 12/26 ---
+[2026-11-27 14:53:50] SKIP (already done) imp:cifar10_resnet32:seed1:kd
+[2026-11-27 14:53:50] Refreshing analysis ...
+[2026-11-27 14:53:59] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:53:59] --- job 13/26 ---
+[2026-11-27 14:53:59] SKIP (already done) dense:cifar10_resnet44:seed1
+[2026-11-27 14:53:59] --- job 14/26 ---
+[2026-11-27 14:53:59] SKIP (already done) imp:cifar10_resnet44:seed1:kd
+[2026-11-27 14:53:59] Refreshing analysis ...
+[2026-11-27 14:54:09] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:54:09] --- job 15/26 ---
+[2026-11-27 14:54:09] SKIP (already done) dense:cifar10_vgg11:seed1
+[2026-11-27 14:54:09] --- job 16/26 ---
+[2026-11-27 14:54:09] SKIP (already done) imp:cifar10_vgg11:seed1:kd
+[2026-11-27 14:54:09] Refreshing analysis ...
+[2026-11-27 14:54:19] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:54:19] --- job 17/26 ---
+[2026-11-27 14:54:19] SKIP (already done) dense:cifar10_resnet56:seed1
+[2026-11-27 14:54:19] --- job 18/26 ---
+[2026-11-27 14:54:19] SKIP (already done) imp:cifar10_resnet56:seed1:kd
+[2026-11-27 14:54:19] Refreshing analysis ...
+[2026-11-27 14:54:29] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:54:29] --- job 19/26 ---
+[2026-11-27 14:54:29] SKIP (already done) dense:cifar10_resnet32:seed2
+[2026-11-27 14:54:29] --- job 20/26 ---
+[2026-11-27 14:54:29] SKIP (already done) imp:cifar10_resnet32:seed2:kd
+[2026-11-27 14:54:29] Refreshing analysis ...
+[2026-11-27 14:54:39] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:54:39] --- job 21/26 ---
+[2026-11-27 14:54:39] SKIP (already done) dense:cifar10_resnet44:seed2
+[2026-11-27 14:54:39] --- job 22/26 ---
+[2026-11-27 14:54:39] SKIP (already done) imp:cifar10_resnet44:seed2:kd
+[2026-11-27 14:54:39] Refreshing analysis ...
+[2026-11-27 14:54:49] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:54:49] --- job 23/26 ---
+[2026-11-27 14:54:49] SKIP (already done) dense:cifar10_vgg11:seed2
+[2026-11-27 14:54:49] --- job 24/26 ---
+[2026-11-27 14:54:49] SKIP (already done) imp:cifar10_vgg11:seed2:kd
+[2026-11-27 14:54:49] Refreshing analysis ...
+[2026-11-27 14:54:59] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 14:54:59] --- job 25/26 ---
+[2026-11-27 14:54:59] SKIP (already done) dense:cifar10_resnet56:seed2
+[2026-11-27 14:54:59] --- job 26/26 ---
+[2026-11-27 14:54:59] START imp:cifar10_resnet56:seed2:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet56_seed2_kd.log

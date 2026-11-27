@@ -113,18 +113,36 @@ THROTTLE = GpuThrottle(float(os.environ.get("IMP_GPU_FRACTION", "1")))
 
 def get_device():
     if torch.cuda.is_available():
-        device = torch.device("cuda")
+        device = torch.device("cuda:0")
         torch.backends.cudnn.benchmark = True
-        print(f"Using device: cuda ({torch.cuda.get_device_name(0)}, torch {torch.__version__})",
-              flush=True)
+
+        print(
+            f"Using device: cuda ({torch.cuda.get_device_name(0)}, "
+            f"torch {torch.__version__})",
+            flush=True
+        )
+
         if THROTTLE.fraction < 1:
             THROTTLE.enabled = True
-            torch.cuda.set_per_process_memory_fraction(THROTTLE.fraction, device)
-            print(f"  GPU share limited to {THROTTLE.fraction:.0%}", flush=True)
+
+            torch.cuda.set_per_process_memory_fraction(
+                THROTTLE.fraction,
+                device.index
+            )
+
+            print(
+                f"  GPU share limited to {THROTTLE.fraction:.0%}",
+                flush=True
+            )
+
     else:
         device = torch.device("cpu")
-        print(f"Using device: cpu (torch {torch.__version__}). WARNING: no CUDA GPU visible.",
-              flush=True)
+        print(
+            f"Using device: cpu (torch {torch.__version__}). "
+            "WARNING: no CUDA GPU visible.",
+            flush=True
+        )
+
     return device
 
 

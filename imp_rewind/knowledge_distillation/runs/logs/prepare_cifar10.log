@@ -1,0 +1,15 @@
+
+===== 2026-11-19 15:18:56 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py prepare --dataset cifar10 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+cifar10: train (50000, 3, 32, 32), test (10000, 3, 32, 32), classes 10
+
+===== 2026-11-25 12:17:04 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py prepare --dataset cifar10 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+cifar10: train (50000, 3, 32, 32), test (10000, 3, 32, 32), classes 10
+
+===== 2026-11-25 12:20:08 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py prepare --dataset cifar10 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+cifar10: train (50000, 3, 32, 32), test (10000, 3, 32, 32), classes 10
+
+===== 2026-11-27 14:45:29 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py prepare --dataset cifar10 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+cifar10: train (50000, 3, 32, 32), test (10000, 3, 32, 32), classes 10
+
+===== 2026-11-27 14:52:49 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py prepare --dataset cifar10 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+cifar10: train (50000, 3, 32, 32), test (10000, 3, 32, 32), classes 10

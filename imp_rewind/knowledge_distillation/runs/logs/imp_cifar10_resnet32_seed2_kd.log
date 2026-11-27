@@ -1,0 +1,64 @@
+
+===== 2026-11-26 07:35:39 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py imp --dataset cifar10 --model resnet32 --seed 2 --method kd --rounds 10 --prune_frac 0.2 --rel_tol 0.055 --resolution 2 --t_min 2 --probe_frac 0.82 --kd_T 4.0 --kd_lambda 0.9 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+IMP cifar10/resnet32/seed2/kd: dense val acc 91.36% -> target 90.88% (rel_tol 0.055)
+Round 1: sparsity 20.0% | d_flops 0.836 | d_min 0.673 | D_acc 0.04 | D_kl 0.0033
+Round 1: t* = 80 (0 retraining epochs, 0 trials, 0 search epochs)
+Round 2: sparsity 36.0% | d_flops 0.703 | d_min 0.435 | D_acc -0.24 | D_kl 0.0099
+Round 2: t* = 80 (0 retraining epochs, 0 trials, 0 search epochs)
+Round 3: sparsity 48.8% | d_flops 0.594 | d_min 0.274 | D_acc 0.34 | D_kl 0.0242
+Round 3: t* = 80 (0 retraining epochs, 0 trials, 0 search epochs)
+Round 4: sparsity 59.0% | d_flops 0.502 | d_min 0.169 | D_acc 0.88 | D_kl 0.0392
+    round 4 | t=  2 (78 epochs, kd) -> val acc 92.16% (target 90.88%) KL 0.0552
+    round 4 | t= 66 (14 epochs, kd) -> val acc 91.44% (target 90.88%) KL 0.0254
+    round 4 | t= 73 ( 7 epochs, kd) -> val acc 91.46% (target 90.88%) KL 0.0300
+    round 4 | t= 76 ( 4 epochs, kd) -> val acc 91.44% (target 90.88%) KL 0.0328
+    round 4 | t= 78 ( 2 epochs, kd) -> val acc 91.46% (target 90.88%) KL 0.0369
+Round 4: t* = 78 (2 retraining epochs, 5 trials, 105 search epochs)
+Round 5: sparsity 67.2% | d_flops 0.424 | d_min 0.108 | D_acc 1.20 | D_kl 0.0652
+    round 5 | t=  2 (78 epochs, kd) -> val acc 91.68% (target 90.88%) KL 0.0567
+    round 5 | t= 66 (14 epochs, kd) -> val acc 90.92% (target 90.88%) KL 0.0453
+    round 5 | t= 73 ( 7 epochs, kd) -> val acc 91.22% (target 90.88%) KL 0.0534
+    round 5 | t= 76 ( 4 epochs, kd) -> val acc 91.12% (target 90.88%) KL 0.0580
+    round 5 | t= 78 ( 2 epochs, kd) -> val acc 90.96% (target 90.88%) KL 0.0625
+Round 5: t* = 78 (2 retraining epochs, 5 trials, 105 search epochs)
+Round 6: sparsity 73.8% | d_flops 0.359 | d_min 0.068 | D_acc 2.26 | D_kl 0.0871
+    round 6 | t=  2 (78 epochs, kd) -> val acc 91.68% (target 90.88%) KL 0.1183
+    round 6 | t= 66 (14 epochs, kd) -> val acc 90.88% (target 90.88%) KL 0.0658
+    round 6 | t= 34 (46 epochs, kd) -> val acc 91.40% (target 90.88%) KL 0.0622
+    round 6 | t= 50 (30 epochs, kd) -> val acc 91.34% (target 90.88%) KL 0.0486
+    round 6 | t= 58 (22 epochs, kd) -> val acc 91.18% (target 90.88%) KL 0.0553
+    round 6 | t= 62 (18 epochs, kd) -> val acc 91.20% (target 90.88%) KL 0.0646
+    round 6 | t= 64 (16 epochs, kd) -> val acc 91.08% (target 90.88%) KL 0.0640
+Round 6: t* = 64 (16 retraining epochs, 7 trials, 224 search epochs)
+Round 7: sparsity 79.0% | d_flops 0.303 | d_min 0.046 | D_acc 3.00 | D_kl 0.1330
+    round 7 | t=  2 (78 epochs, kd) -> val acc 91.30% (target 90.88%) KL 0.0854
+    round 7 | t= 66 (14 epochs, kd) -> val acc 90.58% (target 90.88%) KL 0.0862
+    round 7 | t= 34 (46 epochs, kd) -> val acc 91.50% (target 90.88%) KL 0.0761
+    round 7 | t= 50 (30 epochs, kd) -> val acc 91.42% (target 90.88%) KL 0.0671
+    round 7 | t= 58 (22 epochs, kd) -> val acc 90.98% (target 90.88%) KL 0.0743
+    round 7 | t= 62 (18 epochs, kd) -> val acc 90.74% (target 90.88%) KL 0.0843
+    round 7 | t= 60 (20 epochs, kd) -> val acc 90.90% (target 90.88%) KL 0.0801
+Round 7: t* = 60 (20 retraining epochs, 7 trials, 228 search epochs)
+Round 8: sparsity 83.2% | d_flops 0.259 | d_min 0.028 | D_acc 4.84 | D_kl 0.2570
+    round 8 | t=  2 (78 epochs, kd) -> val acc 91.44% (target 90.88%) KL 0.1041
+    round 8 | t= 66 (14 epochs, kd) -> val acc 90.84% (target 90.88%) KL 0.1195
+    round 8 | t= 34 (46 epochs, kd) -> val acc 91.24% (target 90.88%) KL 0.0948
+    round 8 | t= 50 (30 epochs, kd) -> val acc 91.30% (target 90.88%) KL 0.0958
+    round 8 | t= 58 (22 epochs, kd) -> val acc 90.94% (target 90.88%) KL 0.1056
+    round 8 | t= 62 (18 epochs, kd) -> val acc 90.76% (target 90.88%) KL 0.1132
+    round 8 | t= 60 (20 epochs, kd) -> val acc 90.82% (target 90.88%) KL 0.1161
+Round 8: t* = 58 (22 retraining epochs, 7 trials, 228 search epochs)
+Round 9: sparsity 86.6% | d_flops 0.221 | d_min 0.018 | D_acc 4.34 | D_kl 0.1895
+    round 9 | t=  2 (78 epochs, kd) -> val acc 91.64% (target 90.88%) KL 0.1400
+    round 9 | t= 66 (14 epochs, kd) -> val acc 90.50% (target 90.88%) KL 0.1267
+    round 9 | t= 34 (46 epochs, kd) -> val acc 91.22% (target 90.88%) KL 0.1100
+    round 9 | t= 50 (30 epochs, kd) -> val acc 91.20% (target 90.88%) KL 0.1112
+    round 9 | t= 58 (22 epochs, kd) -> val acc 90.94% (target 90.88%) KL 0.1138
+    round 9 | t= 62 (18 epochs, kd) -> val acc 90.62% (target 90.88%) KL 0.1244
+    round 9 | t= 60 (20 epochs, kd) -> val acc 90.64% (target 90.88%) KL 0.1197
+Round 9: t* = 58 (22 retraining epochs, 7 trials, 228 search epochs)
+Round 10: sparsity 89.3% | d_flops 0.189 | d_min 0.011 | D_acc 5.00 | D_kl 0.2029
+    round 10 | t=  2 (78 epochs, kd) -> val acc 90.88% (target 90.88%) KL 0.1628
+Round 10: even t=2 does not recover. Chain stopped.
+IMP done (stopped_unrecoverable). Results in C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\cifar10_resnet32\seed2\kd

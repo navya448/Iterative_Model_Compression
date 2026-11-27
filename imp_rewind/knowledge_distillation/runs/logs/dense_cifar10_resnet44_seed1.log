@@ -1,0 +1,118 @@
+
+===== 2026-11-23 17:49:26 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py dense --dataset cifar10 --model resnet44 --seed 1 --epochs 80 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+  GPU share limited to 50%
+[dense cifar10/resnet44/s1] epoch   1/80 | lr 0.1000 | train 1.787/38.10% | val 1.807/37.64%
+[dense cifar10/resnet44/s1] epoch   2/80 | lr 0.1000 | train 1.376/50.94% | val 1.419/49.62%
+[dense cifar10/resnet44/s1] epoch   3/80 | lr 0.1000 | train 1.034/63.65% | val 1.027/64.40%
+[dense cifar10/resnet44/s1] epoch   4/80 | lr 0.1000 | train 0.948/68.09% | val 0.934/68.10%
+[dense cifar10/resnet44/s1] epoch   5/80 | lr 0.1000 | train 0.713/76.03% | val 0.755/73.72%
+[dense cifar10/resnet44/s1] epoch   6/80 | lr 0.1000 | train 0.669/76.93% | val 0.704/74.58%
+[dense cifar10/resnet44/s1] epoch   7/80 | lr 0.1000 | train 0.634/78.42% | val 0.663/77.00%
+[dense cifar10/resnet44/s1] epoch   8/80 | lr 0.1000 | train 0.556/81.25% | val 0.596/78.96%
+[dense cifar10/resnet44/s1] epoch   9/80 | lr 0.1000 | train 0.499/82.90% | val 0.547/80.64%
+[dense cifar10/resnet44/s1] epoch  10/80 | lr 0.1000 | train 0.499/82.58% | val 0.555/80.08%
+[dense cifar10/resnet44/s1] epoch  11/80 | lr 0.1000 | train 0.454/84.49% | val 0.528/81.98%
+[dense cifar10/resnet44/s1] epoch  12/80 | lr 0.1000 | train 0.454/84.46% | val 0.511/82.70%
+[dense cifar10/resnet44/s1] epoch  13/80 | lr 0.1000 | train 0.446/85.17% | val 0.518/82.14%
+Traceback (most recent call last):
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 488, in <module>
+    main()
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 484, in main
+    {"prepare": cmd_prepare, "dense": cmd_dense, "imp": cmd_imp}[args.cmd](args)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 121, in cmd_dense
+    run_loss, run_acc, gnorm = train_one_epoch(model, data, opt, epoch, gen, cfg)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 536, in train_one_epoch
+    for x, y in data.train_batches(generator):
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 302, in train_batches
+    yield augment(self.x_train[idx], generator, self.flip), self.y_train[idx]
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 313, in augment
+    return crop_flip(x, ix, iy, fl)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_common.py", line 318, in crop_flip
+    ix, iy, flip = ix.to(dev), iy.to(dev), flip.to(dev)
+torch.AcceleratorError: CUDA error: unknown error
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+===== 2026-11-23 18:04:22 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py dense --dataset cifar10 --model resnet44 --seed 1 --epochs 80 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+  GPU share limited to 50%
+Resuming dense training from epoch 13
+[dense cifar10/resnet44/s1] epoch  14/80 | lr 0.1000 | train 0.399/86.10% | val 0.478/83.74%
+[dense cifar10/resnet44/s1] epoch  15/80 | lr 0.1000 | train 0.410/85.86% | val 0.482/83.36%
+[dense cifar10/resnet44/s1] epoch  16/80 | lr 0.1000 | train 0.491/83.75% | val 0.600/81.28%
+[dense cifar10/resnet44/s1] epoch  17/80 | lr 0.1000 | train 0.361/87.68% | val 0.477/84.46%
+[dense cifar10/resnet44/s1] epoch  18/80 | lr 0.1000 | train 0.366/87.23% | val 0.471/83.80%
+[dense cifar10/resnet44/s1] epoch  19/80 | lr 0.1000 | train 0.393/86.63% | val 0.501/83.58%
+[dense cifar10/resnet44/s1] epoch  20/80 | lr 0.1000 | train 0.334/88.66% | val 0.456/85.28%
+[dense cifar10/resnet44/s1] epoch  21/80 | lr 0.1000 | train 0.323/88.91% | val 0.450/85.68%
+[dense cifar10/resnet44/s1] epoch  22/80 | lr 0.1000 | train 0.279/90.60% | val 0.396/87.04%
+[dense cifar10/resnet44/s1] epoch  23/80 | lr 0.1000 | train 0.374/87.44% | val 0.464/85.02%
+[dense cifar10/resnet44/s1] epoch  24/80 | lr 0.1000 | train 0.309/89.50% | val 0.455/85.30%
+[dense cifar10/resnet44/s1] epoch  25/80 | lr 0.1000 | train 0.272/90.40% | val 0.404/86.80%
+[dense cifar10/resnet44/s1] epoch  26/80 | lr 0.1000 | train 0.283/90.12% | val 0.419/86.04%
+[dense cifar10/resnet44/s1] epoch  27/80 | lr 0.1000 | train 0.278/90.02% | val 0.419/86.18%
+[dense cifar10/resnet44/s1] epoch  28/80 | lr 0.1000 | train 0.290/89.76% | val 0.448/85.52%
+[dense cifar10/resnet44/s1] epoch  29/80 | lr 0.1000 | train 0.262/90.73% | val 0.410/86.54%
+[dense cifar10/resnet44/s1] epoch  30/80 | lr 0.1000 | train 0.337/88.70% | val 0.523/83.90%
+[dense cifar10/resnet44/s1] epoch  31/80 | lr 0.1000 | train 0.288/89.98% | val 0.420/86.24%
+[dense cifar10/resnet44/s1] epoch  32/80 | lr 0.1000 | train 0.253/91.02% | val 0.386/86.84%
+[dense cifar10/resnet44/s1] epoch  33/80 | lr 0.1000 | train 0.259/90.91% | val 0.396/86.92%
+[dense cifar10/resnet44/s1] epoch  34/80 | lr 0.1000 | train 0.276/90.26% | val 0.444/86.50%
+[dense cifar10/resnet44/s1] epoch  35/80 | lr 0.1000 | train 0.276/90.42% | val 0.428/86.30%
+[dense cifar10/resnet44/s1] epoch  36/80 | lr 0.1000 | train 0.237/91.82% | val 0.419/86.58%
+[dense cifar10/resnet44/s1] epoch  37/80 | lr 0.1000 | train 0.241/91.34% | val 0.400/87.00%
+[dense cifar10/resnet44/s1] epoch  38/80 | lr 0.1000 | train 0.280/89.98% | val 0.455/85.44%
+[dense cifar10/resnet44/s1] epoch  39/80 | lr 0.1000 | train 0.259/90.87% | val 0.400/87.08%
+[dense cifar10/resnet44/s1] epoch  40/80 | lr 0.1000 | train 0.236/91.64% | val 0.399/86.80%
+[dense cifar10/resnet44/s1] epoch  41/80 | lr 0.0100 | train 0.090/97.22% | val 0.253/91.58%
+[dense cifar10/resnet44/s1] epoch  42/80 | lr 0.0100 | train 0.076/97.46% | val 0.256/91.62%
+[dense cifar10/resnet44/s1] epoch  43/80 | lr 0.0100 | train 0.067/97.79% | val 0.255/91.80%
+[dense cifar10/resnet44/s1] epoch  44/80 | lr 0.0100 | train 0.063/97.91% | val 0.269/91.72%
+[dense cifar10/resnet44/s1] epoch  45/80 | lr 0.0100 | train 0.055/98.24% | val 0.263/92.10%
+[dense cifar10/resnet44/s1] epoch  46/80 | lr 0.0100 | train 0.050/98.37% | val 0.264/91.88%
+[dense cifar10/resnet44/s1] epoch  47/80 | lr 0.0100 | train 0.047/98.60% | val 0.269/91.74%
+[dense cifar10/resnet44/s1] epoch  48/80 | lr 0.0100 | train 0.044/98.68% | val 0.269/91.98%
+[dense cifar10/resnet44/s1] epoch  49/80 | lr 0.0100 | train 0.043/98.56% | val 0.276/92.08%
+[dense cifar10/resnet44/s1] epoch  50/80 | lr 0.0100 | train 0.039/98.76% | val 0.280/92.22%
+[dense cifar10/resnet44/s1] epoch  51/80 | lr 0.0100 | train 0.038/98.91% | val 0.291/91.72%
+[dense cifar10/resnet44/s1] epoch  52/80 | lr 0.0100 | train 0.035/98.97% | val 0.288/91.84%
+[dense cifar10/resnet44/s1] epoch  53/80 | lr 0.0100 | train 0.031/99.07% | val 0.288/92.04%
+[dense cifar10/resnet44/s1] epoch  54/80 | lr 0.0100 | train 0.030/99.16% | val 0.291/91.76%
+[dense cifar10/resnet44/s1] epoch  55/80 | lr 0.0100 | train 0.029/99.11% | val 0.296/92.04%
+[dense cifar10/resnet44/s1] epoch  56/80 | lr 0.0100 | train 0.027/99.27% | val 0.298/91.98%
+[dense cifar10/resnet44/s1] epoch  57/80 | lr 0.0100 | train 0.024/99.28% | val 0.292/92.16%
+[dense cifar10/resnet44/s1] epoch  58/80 | lr 0.0100 | train 0.025/99.23% | val 0.301/91.90%
+[dense cifar10/resnet44/s1] epoch  59/80 | lr 0.0100 | train 0.025/99.30% | val 0.312/92.14%
+[dense cifar10/resnet44/s1] epoch  60/80 | lr 0.0100 | train 0.023/99.31% | val 0.320/91.86%
+[dense cifar10/resnet44/s1] epoch  61/80 | lr 0.0010 | train 0.020/99.46% | val 0.315/91.90%
+
+===== 2026-11-25 12:18:10 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py dense --dataset cifar10 --model resnet44 --seed 1 --epochs 80 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+Resuming dense training from epoch 61
+[dense cifar10/resnet44/s1] epoch  62/80 | lr 0.0010 | train 0.019/99.43% | val 0.308/92.04%
+[dense cifar10/resnet44/s1] epoch  63/80 | lr 0.0010 | train 0.018/99.44% | val 0.308/92.08%
+[dense cifar10/resnet44/s1] epoch  64/80 | lr 0.0010 | train 0.017/99.48% | val 0.309/92.20%
+
+===== 2026-11-25 12:21:10 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py dense --dataset cifar10 --model resnet44 --seed 1 --epochs 80 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+Resuming dense training from epoch 64
+[dense cifar10/resnet44/s1] epoch  65/80 | lr 0.0010 | train 0.017/99.51% | val 0.307/92.08%
+[dense cifar10/resnet44/s1] epoch  66/80 | lr 0.0010 | train 0.017/99.50% | val 0.308/92.10%
+[dense cifar10/resnet44/s1] epoch  67/80 | lr 0.0010 | train 0.017/99.50% | val 0.306/92.06%
+[dense cifar10/resnet44/s1] epoch  68/80 | lr 0.0010 | train 0.016/99.47% | val 0.305/92.16%
+[dense cifar10/resnet44/s1] epoch  69/80 | lr 0.0010 | train 0.016/99.51% | val 0.307/92.34%
+[dense cifar10/resnet44/s1] epoch  70/80 | lr 0.0010 | train 0.016/99.57% | val 0.311/92.06%
+[dense cifar10/resnet44/s1] epoch  71/80 | lr 0.0010 | train 0.016/99.50% | val 0.309/92.14%
+[dense cifar10/resnet44/s1] epoch  72/80 | lr 0.0010 | train 0.015/99.54% | val 0.311/92.10%
+[dense cifar10/resnet44/s1] epoch  73/80 | lr 0.0010 | train 0.015/99.55% | val 0.309/92.18%
+[dense cifar10/resnet44/s1] epoch  74/80 | lr 0.0010 | train 0.014/99.56% | val 0.311/92.22%
+[dense cifar10/resnet44/s1] epoch  75/80 | lr 0.0010 | train 0.015/99.60% | val 0.309/92.30%
+[dense cifar10/resnet44/s1] epoch  76/80 | lr 0.0010 | train 0.014/99.60% | val 0.313/92.28%
+[dense cifar10/resnet44/s1] epoch  77/80 | lr 0.0010 | train 0.014/99.55% | val 0.311/92.22%
+[dense cifar10/resnet44/s1] epoch  78/80 | lr 0.0010 | train 0.014/99.58% | val 0.310/92.26%
+[dense cifar10/resnet44/s1] epoch  79/80 | lr 0.0010 | train 0.014/99.58% | val 0.312/92.26%
+[dense cifar10/resnet44/s1] epoch  80/80 | lr 0.0010 | train 0.013/99.61% | val 0.312/92.16%
+Dense done: {'val_loss': 0.312, 'val_acc': 92.16, 'train_loss': 0.013, 'train_acc': 99.61, 'test_loss': 0.355, 'test_acc': 91.3}

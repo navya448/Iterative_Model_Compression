@@ -1,0 +1,17 @@
+{
+  "fingerprint": {
+    "dataset": "cifar10",
+    "model": "resnet20",
+    "seed": 2,
+    "epochs": 80,
+    "lr": 0.1,
+    "train_limit": null
+  },
+  "epochs": 80,
+  "val_loss": 0.31200677156448364,
+  "val_acc": 91.07999801635742,
+  "train_loss": 0.049927905201911926,
+  "train_acc": 98.33999872207642,
+  "test_loss": 0.34773728251457214,
+  "test_acc": 90.66999554634094
+}

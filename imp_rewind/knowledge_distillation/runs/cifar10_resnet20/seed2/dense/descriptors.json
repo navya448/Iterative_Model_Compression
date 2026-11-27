@@ -1,0 +1,20 @@
+{
+  "dataset": "cifar10",
+  "model": "resnet20",
+  "seed": 2,
+  "n_classes": 10,
+  "n_train": 45000,
+  "n_params": 272474,
+  "n_prunable": 270256,
+  "n_conv_layers": 21,
+  "conv_macs": 40812544.0,
+  "max_width": 64,
+  "dense_val_err": 8.920001983642578,
+  "dense_test_err": 9.330004453659058,
+  "chance_err": 90.0,
+  "teacher_val_entropy": 0.12203459441661835,
+  "teacher_val_nll": 0.31200677156448364,
+  "z_overparam": 1.7927071681676694,
+  "z_difficulty": -2.3115135013569166,
+  "z_log_depth": 3.044522437723423
+}

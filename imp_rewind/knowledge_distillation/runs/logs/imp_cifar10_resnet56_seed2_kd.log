@@ -1,0 +1,92 @@
+
+===== 2026-11-26 18:53:09 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py imp --dataset cifar10 --model resnet56 --seed 2 --method kd --rounds 10 --prune_frac 0.2 --rel_tol 0.055 --resolution 2 --t_min 2 --probe_frac 0.82 --kd_T 4.0 --kd_lambda 0.9 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+IMP cifar10/resnet56/seed2/kd: dense val acc 92.36% -> target 91.94% (rel_tol 0.055)
+Round 1: sparsity 20.0% | d_flops 0.824 | d_min 0.716 | D_acc -0.10 | D_kl 0.0034
+Round 1: t* = 80 (0 retraining epochs, 0 trials, 0 search epochs)
+Round 2: sparsity 36.0% | d_flops 0.680 | d_min 0.505 | D_acc 0.32 | D_kl 0.0082
+Round 2: t* = 80 (0 retraining epochs, 0 trials, 0 search epochs)
+Round 3: sparsity 48.8% | d_flops 0.562 | d_min 0.351 | D_acc 0.08 | D_kl 0.0189
+Round 3: t* = 80 (0 retraining epochs, 0 trials, 0 search epochs)
+Round 4: sparsity 59.0% | d_flops 0.466 | d_min 0.242 | D_acc 0.36 | D_kl 0.0298
+    round 4 | t=  2 (78 epochs, kd) -> val acc 92.78% (target 91.94%) KL 0.1511
+    round 4 | t= 66 (14 epochs, kd) -> val acc 92.20% (target 91.94%) KL 0.0267
+    round 4 | t= 73 ( 7 epochs, kd) -> val acc 92.20% (target 91.94%) KL 0.0303
+    round 4 | t= 76 ( 4 epochs, kd) -> val acc 92.10% (target 91.94%) KL 0.0325
+    round 4 | t= 78 ( 2 epochs, kd) -> val acc 92.10% (target 91.94%) KL 0.0346
+Round 4: t* = 78 (2 retraining epochs, 5 trials, 105 search epochs)
+Round 5: sparsity 67.2% | d_flops 0.387 | d_min 0.172 | D_acc 0.68 | D_kl 0.0376
+    round 5 | t=  2 (78 epochs, kd) -> val acc 92.50% (target 91.94%) KL 0.1510
+    round 5 | t= 66 (14 epochs, kd) -> val acc 92.00% (target 91.94%) KL 0.0411
+    round 5 | t= 73 ( 7 epochs, kd) -> val acc 91.86% (target 91.94%) KL 0.0450
+    round 5 | t= 69 (11 epochs, kd) -> val acc 91.98% (target 91.94%) KL 0.0448
+    round 5 | t= 71 ( 9 epochs, kd) -> val acc 92.00% (target 91.94%) KL 0.0436
+Round 5: t* = 71 (9 retraining epochs, 5 trials, 119 search epochs)
+Round 6: sparsity 73.8% | d_flops 0.322 | d_min 0.125 | D_acc 1.14 | D_kl 0.0759
+    round 6 | t=  2 (78 epochs, kd) -> val acc 92.48% (target 91.94%) KL 0.1651
+    round 6 | t= 66 (14 epochs, kd) -> val acc 91.78% (target 91.94%) KL 0.0544
+
+===== 2026-11-27 14:47:44 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py imp --dataset cifar10 --model resnet56 --seed 2 --method kd --rounds 10 --prune_frac 0.2 --rel_tol 0.055 --resolution 2 --t_min 2 --probe_frac 0.82 --kd_T 4.0 --kd_lambda 0.9 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+IMP cifar10/resnet56/seed2/kd: dense val acc 92.36% -> target 91.94% (rel_tol 0.055)
+Round 1: already done (t* = 80), skipping.
+Round 2: already done (t* = 80), skipping.
+Round 3: already done (t* = 80), skipping.
+Round 4: already done (t* = 78), skipping.
+Round 5: already done (t* = 71), skipping.
+Round 6: sparsity 73.8% | d_flops 0.322 | d_min 0.125 | D_acc 1.14 | D_kl 0.0759
+    reusing trial t002: val acc 92.48%
+    reusing trial t066: val acc 91.78%
+Traceback (most recent call last):
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 488, in <module>
+    main()
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 484, in main
+    {"prepare": cmd_prepare, "dense": cmd_dense, "imp": cmd_imp}[args.cmd](args)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 402, in cmd_imp
+    ok_m = trial(mid)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 383, in trial
+    meta = run_trial(ctx, new_mask, rnd, t, rdir, teacher)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 218, in run_trial
+    gen.set_state(st["gen"])
+TypeError: RNG state must be a torch.ByteTensor
+
+===== 2026-11-27 14:48:57 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py imp --dataset cifar10 --model resnet56 --seed 2 --method kd --rounds 10 --prune_frac 0.2 --rel_tol 0.055 --resolution 2 --t_min 2 --probe_frac 0.82 --kd_T 4.0 --kd_lambda 0.9 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+IMP cifar10/resnet56/seed2/kd: dense val acc 92.36% -> target 91.94% (rel_tol 0.055)
+Round 1: already done (t* = 80), skipping.
+Round 2: already done (t* = 80), skipping.
+Round 3: already done (t* = 80), skipping.
+Round 4: already done (t* = 78), skipping.
+Round 5: already done (t* = 71), skipping.
+Round 6: sparsity 73.8% | d_flops 0.322 | d_min 0.125 | D_acc 1.14 | D_kl 0.0759
+    reusing trial t002: val acc 92.48%
+    reusing trial t066: val acc 91.78%
+Traceback (most recent call last):
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 488, in <module>
+    main()
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 484, in main
+    {"prepare": cmd_prepare, "dense": cmd_dense, "imp": cmd_imp}[args.cmd](args)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 402, in cmd_imp
+    ok_m = trial(mid)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 383, in trial
+    meta = run_trial(ctx, new_mask, rnd, t, rdir, teacher)
+  File "C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py", line 218, in run_trial
+    gen.set_state(st["gen"])
+TypeError: RNG state must be a torch.ByteTensor
+
+===== 2026-11-27 14:54:59 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\kd_job.py imp --dataset cifar10 --model resnet56 --seed 2 --method kd --rounds 10 --prune_frac 0.2 --rel_tol 0.055 --resolution 2 --t_min 2 --probe_frac 0.82 --kd_T 4.0 --kd_lambda 0.9 --data_dir C:\Users\nj255\major project\imp_rewind\data --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs
+Using device: cuda (NVIDIA RTX A4000, torch 2.8.0+cu126)
+IMP cifar10/resnet56/seed2/kd: dense val acc 92.36% -> target 91.94% (rel_tol 0.055)
+Round 1: already done (t* = 80), skipping.
+Round 2: already done (t* = 80), skipping.
+Round 3: already done (t* = 80), skipping.
+Round 4: already done (t* = 78), skipping.
+Round 5: already done (t* = 71), skipping.
+Round 6: sparsity 73.8% | d_flops 0.322 | d_min 0.125 | D_acc 1.14 | D_kl 0.0759
+    reusing trial t002: val acc 92.48%
+    reusing trial t066: val acc 91.78%
+    resuming trial t034 at epoch 66
+    round 6 | t= 34 (46 epochs, kd) -> val acc 92.46% (target 91.94%) KL 0.0655
+    round 6 | t= 50 (30 epochs, kd) -> val acc 92.22% (target 91.94%) KL 0.0424
+    round 6 | t= 58 (22 epochs, kd) -> val acc 92.10% (target 91.94%) KL 0.0480
+    round 6 | t= 62 (18 epochs, kd) -> val acc 91.60% (target 91.94%) KL 0.0530
