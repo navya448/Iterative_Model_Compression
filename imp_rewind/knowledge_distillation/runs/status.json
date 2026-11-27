@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27 14:54:59",
+  "updated": "2026-11-27 15:45:41",
   "jobs": {
     "prepare:cifar10": {
       "state": "done",
@@ -204,12 +204,13 @@
       "finished": "2026-11-26 18:53:09"
     },
     "imp:cifar10_resnet56:seed2:kd": {
-      "state": "running",
+      "state": "done",
       "attempts": 4,
       "log": "C:\\Users\\nj255\\major project\\imp_rewind\\knowledge_distillation\\runs\\logs\\imp_cifar10_resnet56_seed2_kd.log",
       "started": "2026-11-27 14:54:59",
-      "minutes": 0.4,
-      "exit_code": 1
+      "minutes": 51.1,
+      "exit_code": 1,
+      "finished": "2026-11-27 15:45:41"
     }
   }
 }

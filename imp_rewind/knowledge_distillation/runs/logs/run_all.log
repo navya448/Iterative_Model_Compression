@@ -441,3 +441,9 @@ TypeError: RNG state must be a torch.ByteTensor
 [2026-11-27 14:54:59] SKIP (already done) dense:cifar10_resnet56:seed2
 [2026-11-27 14:54:59] --- job 26/26 ---
 [2026-11-27 14:54:59] START imp:cifar10_resnet56:seed2:kd (attempt 1) -> log C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\logs\imp_cifar10_resnet56_seed2_kd.log
+[2026-11-27 15:45:41] DONE  imp:cifar10_resnet56:seed2:kd in 50.7 min
+[2026-11-27 15:45:41] Refreshing analysis ...
+[2026-11-27 15:45:51] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 15:45:51] Refreshing analysis ...
+[2026-11-27 15:46:00] Analysis updated: C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis\summary.md
+[2026-11-27 15:46:00] ALL FINISHED in 0.9 h: 26 ok, 0 failed/skipped
