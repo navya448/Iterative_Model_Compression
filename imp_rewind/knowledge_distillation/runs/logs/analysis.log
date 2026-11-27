@@ -157,3 +157,9 @@ Analysis written to C:\Users\nj255\major project\imp_rewind\knowledge_distillati
 
 ===== 2026-11-27 14:54:49 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analyze_kd.py --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs --out C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis --n_boot 300
 Analysis written to C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis
+
+===== 2026-11-27 15:45:41 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analyze_kd.py --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs --out C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis --n_boot 300
+Analysis written to C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis
+
+===== 2026-11-27 15:45:51 C:\ProgramData\Anaconda3\python.exe C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analyze_kd.py --runs_dir C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs --out C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis --n_boot 300
+Analysis written to C:\Users\nj255\major project\imp_rewind\knowledge_distillation\analysis

@@ -90,3 +90,9 @@ Round 6: sparsity 73.8% | d_flops 0.322 | d_min 0.125 | D_acc 1.14 | D_kl 0.0759
     round 6 | t= 50 (30 epochs, kd) -> val acc 92.22% (target 91.94%) KL 0.0424
     round 6 | t= 58 (22 epochs, kd) -> val acc 92.10% (target 91.94%) KL 0.0480
     round 6 | t= 62 (18 epochs, kd) -> val acc 91.60% (target 91.94%) KL 0.0530
+    round 6 | t= 60 (20 epochs, kd) -> val acc 91.98% (target 91.94%) KL 0.0530
+Round 6: t* = 60 (20 retraining epochs, 7 trials, 228 search epochs)
+Round 7: sparsity 79.0% | d_flops 0.269 | d_min 0.091 | D_acc 2.56 | D_kl 0.1217
+    round 7 | t=  2 (78 epochs, kd) -> val acc 91.70% (target 91.94%) KL 0.2030
+Round 7: even t=2 does not recover. Chain stopped.
+IMP done (stopped_unrecoverable). Results in C:\Users\nj255\major project\imp_rewind\knowledge_distillation\runs\cifar10_resnet56\seed2\kd
