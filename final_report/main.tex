@@ -1,0 +1,1036 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\onehalfspacing
+\setlength{\parskip}{0.3em}
+\captionsetup{font=small}
+\graphicspath{{figures/}}
+
+\newcommand{\tstar}{t^{*}}
+\newcommand{\pp}{\,pp}
+\newcommand{\repourl}{https://github.com/navya448/Iterative_Model_Compression}
+
+% ===============================================================
+\begin{document}
+% ===============================================================
+
+% ---------------------------------------------------------------
+% Title page
+% ---------------------------------------------------------------
+
+\begin{titlepage}
+\begin{center}
+
+\vspace*{0.5cm}
+
+{\LARGE Neural Networks Pruning\par}
+
+\vspace{0.7cm}
+
+{\small Project Report Submitted in Partial Fulfilment of the Requirements for the Degree of\par}
+
+\vspace{0.8cm}
+
+{\Large\bfseries Bachelor of Technology\par}
+
+\vspace{0.2cm}
+
+{\itshape in\par}
+
+\vspace{0.2cm}
+
+{\Large\bfseries Computer Science and Engineering\par}
+
+\vspace{0.8cm}
+
+{\large\itshape Submitted by\par}
+
+\vspace{0.25cm}
+
+{\large
+Navya Jain (Roll No. 2310110196)\\
+Krishna Agarwal (Roll No. 2310110156)\\
+Anushi Gupta (Roll No. 2310110419)
+\par}
+
+\vspace{0.65cm}
+
+{\large\bfseries\itshape Under the Supervision of\par}
+
+\vspace{0.2cm}
+
+{\large\bfseries Dr. Snehasis Mukherjee\\
+Associate Professor, Department of Computer Science and Engineering\par}
+
+\vspace{0.6cm}
+
+\IfFileExists{figures/snu_logo.png}
+{\includegraphics[width=0.8\textwidth,height=4cm,keepaspectratio]{snu_logo.png}}
+{\fbox{\parbox[c][1.3cm][c]{0.30\textwidth}{\centering\small [Shiv Nadar University Logo]}}}
+
+\vfill
+
+{\bfseries Shiv Nadar University, Delhi NCR\par}
+
+\vspace{0.15cm}
+
+{\bfseries Department of Computer Science and Engineering\par}
+
+\vspace{0.15cm}
+
+December 2026
+
+\vspace*{0.3cm}
+
+\end{center}
+\end{titlepage}
+
+
+\pagenumbering{roman}
+
+% ---------------------------------------------------------------
+% Certificate
+% ---------------------------------------------------------------
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+
+This is to certify that the project titled \textbf{``Neural Networks Pruning''} is submitted by \textbf{Navya Jain} (Roll No.\ 2310110196), \textbf{Krishna Agarwal} (Roll No.\ 2310110156) and \textbf{Anushi Gupta} (Roll No.\ 2310110419), Computer Science and Engineering, Shiv Nadar Institution of Eminence, in partial fulfilment of the requirements for the award of the degree of \textbf{Bachelor of Technology in Computer Science and Engineering}. This work was completed under the supervision of Dr.\ Snehasis Mukherjee. No part of this dissertation/report has been submitted elsewhere for the award of any other degree.
+
+\vspace{2.5cm}
+\noindent Signature with date: \rule{6cm}{0.4pt}\\[0.6em]
+Name of Supervisor: \underline{Dr.\ Snehasis Mukherjee}\\[0.4em]
+Designation: \underline{Associate Professor}\\[0.4em]
+Affiliation: \underline{Shiv Nadar Institution of Eminence}
+
+% ---------------------------------------------------------------
+% Declaration
+% ---------------------------------------------------------------
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+
+I/We declare that this written submission represents my/our ideas in my/our own words and where others' ideas or words have been included, I/we have adequately cited and referenced the original sources. I/We also declare that I/we have adhered to all principles of academic honesty and integrity and have not misrepresented or fabricated or falsified any idea/data/fact/source in my/our submission. I/We understand that any violation of the above will be cause for disciplinary action by the University and can also evoke penal action from the sources which have thus not been properly cited or from whom proper permission has not been taken when needed.
+
+\vspace{1.5cm}
+\noindent
+\begin{tabular}{@{}p{0.31\textwidth}p{0.31\textwidth}p{0.31\textwidth}@{}}
+\textbf{Name of the Student:} & \textbf{Name of the Student:} & \textbf{Name of the Student:}\\
+Navya Jain & Krishna Agarwal & Anushi Gupta\\
+Roll No.\ 2310110196 & Roll No.\ 2310110156 & Roll No.\ 2310110419\\[2cm]
+\rule{4.2cm}{0.4pt} & \rule{4.2cm}{0.4pt} & \rule{4.2cm}{0.4pt}\\
+\textbf{Signature and Date} & \textbf{Signature and Date} & \textbf{Signature and Date}\\
+\end{tabular}
+
+% ---------------------------------------------------------------
+% Acknowledgement
+% ---------------------------------------------------------------
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+We would like to express our deepest gratitude to \textbf{Dr.\ Snehasis Mukherjee} and \textbf{Dr.\ Shabbeer Basha} for the continuous support, guidance and encouragement throughout this project. The feedback we received during the project, in particular the suggestion to study knowledge distillation alongside rewinding, shaped the direction of this work.
+
+We are also thankful to the \textbf{Department of Computer Science and Engineering at Shiv Nadar University} for providing the resources and the environment needed to carry out the many training runs this project required.
+
+Finally, we thank our families and friends for their patience and support throughout the semester.
+
+\vspace{1cm}
+\noindent Regards,\\
+\textbf{Navya Jain, Krishna Agarwal and Anushi Gupta}
+
+% ---------------------------------------------------------------
+% Contents, lists
+% ---------------------------------------------------------------
+\tableofcontents
+\cleardoublepage
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\cleardoublepage
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+% ---------------------------------------------------------------
+% Abstract
+% ---------------------------------------------------------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Modern neural networks have far more parameters than their tasks require, which makes them expensive to store and slow to run on memory. \emph{Pruning} removes the weights that contribute least to a network's output, so that a much smaller model can do the same job. The most widely used criterion is weight magnitude: the weights closest to zero are removed, and the network is retrained to recover the accuracy it lost.
+
+Removing many weights at once damages a network badly, so pruning works best gradually. \emph{Iterative magnitude pruning} (IMP) removes a small fraction of the smallest weights in each round, \emph{rewinds} the surviving weights to the values they had at an earlier point of training, and retrains them. Repeated over many rounds, IMP produces very sparse networks that match the accuracy of the original dense network. Its drawback is cost: every round retrains the network, usually from an early checkpoint, so IMP costs many full training runs.
+
+This project studies how late the rewind point can be while still recovering dense accuracy, and whether that point can be predicted before any retraining. On CIFAR-10 we trained dense ResNet baselines, compared pruning in one step with gradual pruning, and built an IMP pipeline for ResNet-20 that measures the latest working rewind point in every round.
+
+The latest working rewind point moves steadily earlier as the network gets sparser, and at moderate sparsity a network can be rewound much later than standard practice assumes, which would remove most of IMP's retraining cost. Rules that compare the damage caused by pruning with the dense training curves do not predict this point. A formula based on the learning rate left after the rewind point was safer than simple rules based on sparsity, but not more accurate. Much of the variation of the rewind point between runs turned out to be retraining noise, which limits how precisely any rule can predict it. Finally, we built a knowledge-distillation pipeline across five architectures to study whether the dense model, used as a teacher, changes how much retraining a pruned network needs.
+
+\vspace{0.5cm}
+\noindent\textbf{Index Terms:} Network pruning, iterative magnitude pruning, lottery ticket hypothesis, model compression, weight rewinding, knowledge distillation.
+
+% ===============================================================
+\cleardoublepage
+\pagenumbering{arabic}
+% ===============================================================
+
+% ---------------------------------------------------------------
+\chapter{Introduction: Background and Motivation}
+% ---------------------------------------------------------------
+
+\section{Background: Why Prune Neural Networks}
+
+Deep convolutional networks such as ResNets~\cite{he2016} reach high accuracy on image classification, but they have far more parameters than their tasks require. A ResNet-56 has about 0.85 million convolution weights; larger networks have tens of millions. Every weight has to be stored, loaded from memory and multiplied at inference time, which makes these networks costly to deploy on phones, embedded devices and other hardware with limited memory, compute or energy.
+
+\emph{Pruning} reduces this cost by removing weights that contribute little to the output. It is possible because trained networks are highly redundant: many weights end up close to zero, and removing them changes the output only slightly. Pruning gives smaller models to store and transmit, and, with suitable hardware or structured sparsity, faster and more energy-efficient inference.
+
+The simplest and most widely used criterion is weight magnitude~\cite{han2015}. All weights are ranked by absolute value, the smallest are set to zero, and the network is retrained with those weights held at zero so that the remaining weights can compensate for the ones that were removed.
+
+\section{Iterative Magnitude Pruning and Rewinding}
+
+Removing a large fraction of the weights in one step damages a network badly and is hard to recover from. \emph{Iterative magnitude pruning} (IMP) instead prunes gradually: each round removes a small fraction (typically 20\%) of the surviving weights and retrains before the next round. The lottery ticket hypothesis~\cite{frankle2019} showed that if the surviving weights are \emph{rewound} to earlier values before each retraining, IMP finds sparse subnetworks that reach the accuracy of the original dense network. Rewinding to an early point of training rather than to initialisation is what makes this work for deeper networks~\cite{frankle2020}, and rewinding outperforms plain fine-tuning~\cite{renda2020}.
+
+\section{Motivation}
+
+IMP is expensive. A round that rewinds to epoch $t$ of a $T$-epoch schedule retrains for $T-t$ epochs, and reaching about 90\% sparsity at 20\% pruning per round takes ten rounds. Most implementations rewind to a fixed early epoch in every round, which is safe but retrains for almost the full schedule every time.
+
+Rewinding to an early epoch is not always necessary. At moderate sparsity a pruned network can often be rewound to a much later epoch and still recover dense accuracy. If the \emph{latest} rewind epoch that still recovers, $\tstar$, were known in advance, each round would need only $T-\tstar$ epochs of retraining. This project measures $\tstar$ round by round and asks whether it can be predicted, before any retraining, from quantities that are cheap to measure.
+
+\section{Problem Statement}
+
+Let $\theta_0,\dots,\theta_T$ be the checkpoints of a dense training run, and let $R(t,m_k)$ be the network obtained by rewinding to $\theta_t$, applying the pruning mask $m_k$ of IMP round $k$, and retraining for epochs $t,\dots,T-1$ with the original learning-rate schedule. We study
+\begin{equation}
+\tstar_k = \max\bigl\{\, t \in [t_{\min}, T] \;:\; A_{\text{val}}\bigl(R(t,m_k)\bigr) \ge A_{\text{dense}} - \alpha \,\bigr\},
+\label{eq:tstar}
+\end{equation}
+where $A_{\text{val}}$ is validation accuracy and $\alpha$ is the tolerance: the largest drop below dense accuracy that still counts as recovered. We use $\alpha = 0.5$ percentage points (pp) in the main experiments and $\alpha = 2.5$\pp\ in the data-order experiment, which tests a looser tolerance. The goal is a rule $\hat t_k$, computed before any retraining, that is close to $\tstar_k$ and rarely later than it, because a rewind point that is too late fails to recover accuracy and the round must be repeated.
+
+\section{Objectives}
+
+\begin{enumerate}
+\item Establish dense CIFAR-10 baselines and observe their training dynamics and their dependence on the learning-rate schedule.
+\item Measure how much accuracy one-step magnitude pruning loses and how much fine-tuning recovers.
+\item Build an IMP pipeline that measures $\tstar$, the damage caused by pruning and the prediction of each candidate rule in every round.
+\item Test rules that predict $\tstar$ on held-out seeds.
+\item Separate real run-to-run variation in $\tstar$ from retraining noise.
+\item Extend the study to retraining with knowledge distillation and to other architectures.
+\end{enumerate}
+
+\section{Contributions}
+
+\begin{itemize}
+\item A reproducible, resumable IMP pipeline that measures $\tstar$ in every round, together with an audit that checks every run against the protocol (Chapter~\ref{ch:impl}).
+\item A large measurement of $\tstar$ for ResNet-20 on CIFAR-10: 10 random seeds and 10 data orders, covering about 180 IMP rounds and 775 rewind trials (Chapter~\ref{ch:results}).
+\item Evidence that rules based on pruning damage do not predict $\tstar$ beyond what sparsity already explains, and that simple sparsity-based rules are hard to beat.
+\item A data-order experiment that attributes most of the run-to-run spread of $\tstar$ to retraining noise.
+\item A knowledge-distillation pipeline for five architectures.
+\end{itemize}
+
+\section{Organisation of the Report}
+
+Chapter~\ref{ch:lit} reviews related work. Chapter~\ref{ch:arch} gives an overview of the experiments. Chapter~\ref{ch:method} describes the methodology, Chapter~\ref{ch:impl} the implementation, and Chapter~\ref{ch:results} the results. Chapter~\ref{ch:conc} concludes with limitations and future work.
+
+% ---------------------------------------------------------------
+\chapter{Literature Review}
+\label{ch:lit}
+% ---------------------------------------------------------------
+
+This project draws on four lines of work: magnitude pruning and the lottery ticket hypothesis, how to retrain a network after pruning, how to reduce the cost of that retraining, and knowledge distillation. Table~\ref{tab:lit} summarises the models and datasets used by the main works.
+
+\section{Magnitude Pruning and the Lottery Ticket Hypothesis}
+
+Han et al.~\cite{han2015} showed that removing small-magnitude weights and retraining can shrink networks by an order of magnitude without loss of accuracy. They pruned LeNet-300-100 and LeNet-5 on MNIST and AlexNet and VGG-16 on ImageNet, reducing the parameters of AlexNet by about $9\times$ and of VGG-16 by about $13\times$.
+
+Frankle and Carbin~\cite{frankle2019} found that IMP with rewinding to initialisation identifies trainable sparse ``winning tickets''. They studied fully connected LeNet networks on MNIST and small convolutional networks (Conv-2, -4, -6), VGG-19 and ResNet-18 on CIFAR-10. For the deeper VGG-19 and ResNet-18, winning tickets were found only with a lower learning rate or warm-up. Frankle et al.~\cite{frankle2020} explained this: for deeper networks the rewind must go to an early iteration of training rather than to initialisation. They studied ResNet-20 and VGG-16 on CIFAR-10 and ResNet-50 and Inception-v3 on ImageNet, and linked the earliest working rewind point to the stability of training to SGD noise.
+
+Magnitude is also a common criterion in structured pruning. Ghimire and Kim~\cite{ghimire2023} iteratively remove whole convolution filters, first by norm and then by similarity, with a pruning rate chosen per layer, on VGG- and ResNet-family networks for image classification, and report both the final accuracy and the drop relative to the unpruned baseline.
+
+\section{Retraining after Pruning}
+
+Renda et al.~\cite{renda2020} compared three ways to retrain a pruned network: fine-tuning at a small learning rate, weight rewinding, and learning-rate rewinding (retraining the final weights while replaying the original schedule). They used ResNet-56 and ResNet-110 on CIFAR-10, ResNet-34 and ResNet-50 on ImageNet, and the GNMT translation model on WMT16. Both rewinding methods outperform fine-tuning, and the result depends on the rewind point. This is the observation our project builds on: the rewind point controls both the accuracy and the cost of retraining.
+
+\section{Reducing the Cost of Recovery}
+
+Zullich et al.~\cite{zullich2021} proposed accelerated IMP, which, in a setting aimed at high sparsity, cuts the training time of every iteration except the last by more than half while the final pruned network performs comparably to one produced by standard IMP. Lee et al.~\cite{lee2025} restore pruned networks with no data and no fine-tuning: each pruned filter's information is spread over the preserved filters through a closed-form solution. Bai et al.~\cite{bai2023} apply pruning and quantisation together, also without data or fine-tuning, by approximating each damaged channel as a weighted combination of the remaining channels. All three evaluate on standard image-classification benchmarks with convolutional networks.
+
+\section{Memorisation and Late Checkpoints}
+
+Zhang et al.~\cite{zhang2017} showed that standard networks (Inception, AlexNet and multilayer perceptrons, on CIFAR-10 and ImageNet) can fit randomly labelled training data, so a low training loss says little about generalisation. Arpit et al.~\cite{arpit2017} found on MNIST and CIFAR-10 that networks learn simple patterns before they memorise noisy examples, which suggests that late checkpoints carry more memorisation than early ones. We used this idea for one of our candidate rules (the ``specialisation point'').
+
+\section{Knowledge Distillation}
+
+Hinton et al.~\cite{hinton2015} proposed training a small \emph{student} network to match the softened output distribution of a large \emph{teacher}, and demonstrated it on MNIST and on a speech-recognition acoustic model. In pruning, the dense model is a natural teacher for its own pruned versions, which may change how much retraining a pruned network needs.
+
+\begin{table}[H]
+\centering
+\caption{Models and datasets used in the main related works.}
+\label{tab:lit}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}p{3.6cm}Xp{2.6cm}@{}}
+\toprule
+Work & Method & Models & Datasets\\
+\midrule
+Han et al.~\cite{han2015} & Magnitude pruning + retraining & LeNet-300-100, LeNet-5, AlexNet, VGG-16 & MNIST, ImageNet\\
+Frankle \& Carbin~\cite{frankle2019} & IMP, rewind to initialisation & LeNet, Conv-2/4/6, VGG-19, ResNet-18 & MNIST, CIFAR-10\\
+Frankle et al.~\cite{frankle2020} & IMP, rewind to early iteration & ResNet-20, VGG-16, ResNet-50, Inception-v3 & CIFAR-10, ImageNet\\
+Renda et al.~\cite{renda2020} & Fine-tuning vs.\ weight and LR rewinding & ResNet-56/110, ResNet-34/50, GNMT & CIFAR-10, ImageNet, WMT16\\
+Zhang et al.~\cite{zhang2017} & Random-label memorisation & Inception, AlexNet, MLPs & CIFAR-10, ImageNet\\
+Arpit et al.~\cite{arpit2017} & Memorisation dynamics & MLPs, CNNs & MNIST, CIFAR-10\\
+Hinton et al.~\cite{hinton2015} & Knowledge distillation & MLPs, speech acoustic model & MNIST, speech\\
+\textbf{This project} & IMP, prediction of the latest rewind point & ResNet-20/32/44/56, VGG-11 & CIFAR-10\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Research Gaps}
+
+While prior work shows that rewinding works and that the rewind point matters, several gaps remain:
+\begin{itemize}
+\item \textbf{Fixed rewind points.} Existing work fixes the rewind point by a heuristic, either an early iteration or a fixed fraction of training, and usually uses the same point in every round.
+\item \textbf{No round-by-round measurement.} To our knowledge, no prior work measures the latest successful rewind point in every round and tests whether it can be predicted.
+\item \textbf{Noise is not separated from signal.} Rewind experiments are usually run once per setting, so it is not known how much of the variation in the best rewind point is real.
+\end{itemize}
+This project addresses these gaps.
+
+% ---------------------------------------------------------------
+\chapter{Experimental Framework}
+\label{ch:arch}
+% ---------------------------------------------------------------
+
+Figure~\ref{fig:framework} gives an overview of the project. All experiments use CIFAR-10. Experiments A and B (dense baselines and one-step pruning) are exploratory: they show how the networks train and how they react to pruning, and they motivate the choice of gradual pruning and of the learning-rate schedule as the reference for rewinding. Experiment C, the IMP rewind study on ResNet-20, is the core of the project: it produces a measured $\tstar$ for every round of every run, on which all prediction rules are tested. Experiment D changes how the pruned network is retrained, using the dense model as a teacher.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners, align=center, text width=3.6cm, minimum height=1cm},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box, fill=green!12, text width=5cm] (data) {CIFAR-10\\45k train / 5k val / 10k test};
+
+\node[box, fill=blue!10, below left=1.1cm and 2.4cm of data] (a) {\textbf{Exp.\ A}: dense ResNet-56, step LR vs.\ constant LR};
+\node[box, fill=orange!12, below=0.5cm of a] (b) {\textbf{Exp.\ B}: one-step global pruning + fine-tuning};
+
+\node[box, fill=red!10, below=1.1cm of data] (c) {\textbf{Exp.\ C}: dense ResNet-20, checkpoint every epoch};
+\node[box, fill=red!10, below=0.5cm of c] (c2) {IMP rounds with binary search for $\tstar$};
+\node[box, fill=red!10, below=0.5cm of c2] (c3) {10 seeds (C1) and 10 data orders (C2)};
+
+\node[box, fill=violet!10, below right=1.1cm and 2.4cm of data] (d) {\textbf{Exp.\ D}: knowledge distillation, 5 architectures};
+
+\node[box, fill=yellow!15, below=0.8cm of c3, text width=9cm] (f) {\textbf{Prediction of $\tstar$}: candidate rules and formula, evaluated on held-out runs};
+
+\draw[arr] (data.south) -- (c.north);
+\draw[arr] (data.west) -| (a.north);
+\draw[arr] (data.east) -| (d.north);
+\draw[arr] (a) -- (b);
+\draw[arr] (c) -- (c2);
+\draw[arr] (c2) -- (c3);
+\draw[arr] (c3) -- (f);
+\draw[arr, dashed] (b.south) |- (f.west);
+\draw[arr, dashed] (d.south) |- (f.east);
+\end{tikzpicture}
+\caption{Overview of the project. Solid arrows show the order of the work; dashed arrows show which experiments inform the prediction of $\tstar$.}
+\label{fig:framework}
+\end{figure}
+
+Table~\ref{tab:setup} lists the configuration of each experiment.
+
+\begin{table}[H]
+\centering
+\caption{Configuration of the experiments. All use SGD with momentum 0.9 and batch size 128.}
+\label{tab:setup}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Exp.\ A & Exp.\ B & Exp.\ C & Exp.\ D\\
+ & dense baselines & prune + fine-tune & IMP rewind & knowledge distillation\\
+\midrule
+Network & ResNet-56 & ResNet-18 & ResNet-20 & ResNet-20/32/44/56, VGG-11\\
+Prunable weights & -- & 11{,}164{,}352 & 270{,}256 & 0.27--9.2\,M\\
+Train/val/test & 50k/--/10k & 50k/--/10k & 45k/5k/10k & 45k/5k/10k\\
+Epochs & 200 & 50 per sparsity level & $T=80$ & $T=80$\\
+Learning rate & 0.1, $\times0.1$ at 150, 175 & 0.001, constant & 0.1, $\times0.1$ at 40, 60 & 0.1, $\times0.1$ at 40, 60\\
+ & (or constant 0.1) & & & \\
+Weight decay & $10^{-4}$ & $5\times10^{-4}$ & $10^{-4}$ & $10^{-4}$\\
+Runs & 2 (step, constant) & 1 & 10 seeds + 10 data orders & 3 + 2 seeds\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+ResNet-20, -32, -44 and -56 are the CIFAR variants of ResNet~\cite{he2016}, with three stages of 3, 5, 7 and 9 basic blocks and 16, 32 and 64 channels. VGG-11~\cite{simonyan2015} is a much wider, shallower network without skip connections. For Experiments C and D, 5{,}000 training images are held out as a validation set with a fixed split; all decisions are made on validation data and the test set is only reported.
+
+% ---------------------------------------------------------------
+\chapter{Methodology}
+\label{ch:method}
+% ---------------------------------------------------------------
+
+The project was carried out as a sequence of experiments, each answering a question raised by the one before it. Experiment A asks how a network trains and what role the learning-rate schedule plays. Experiment B asks how much accuracy pruning in a single step costs, and whether fine-tuning can win it back. Its answer leads to gradual pruning, which Experiment C studies in detail: it measures how late a pruned network can be rewound in every round of iterative magnitude pruning, and then, step by step, tries to predict that point, measures how noisy it is, and fits a formula for it. Experiment D, which is still running, asks whether knowledge distillation changes the picture. This chapter describes each experiment in that order; Chapter~\ref{ch:results} reports the results in the same order.
+
+% ===============================================================
+\section{Common Setup}
+% ===============================================================
+
+\textbf{Data.} All experiments use CIFAR-10~\cite{krizhevsky2009}: 60{,}000 colour images of size $32\times32$ in 10 classes, with 50{,}000 training and 10{,}000 test images. Images are normalised per channel, and training images are augmented with a random crop from the image zero-padded by 4 pixels and a random horizontal flip. In Experiments C and D, 5{,}000 training images are held out as a validation set with a fixed split, all decisions are made on validation data, and the test set is only reported.
+
+\textbf{Training.} All networks are trained with SGD (momentum 0.9, batch size 128) and a step learning-rate schedule.
+
+\textbf{Global magnitude pruning.} Experiments B, C and D use the same pruning criterion. All prunable weights are ranked together by absolute value, so layers lose different fractions of their weights, and the smallest are set to zero. In IMP round $k$ a fraction $p$ of the $n_k$ surviving weights is removed: with $\lambda_k$ the $\lfloor p\,n_k\rceil$-th smallest surviving magnitude, the new mask and the resulting sparsity are
+\begin{equation}
+m_k^{(i)} = m_{k-1}^{(i)} \cdot \mathbf{1}\bigl[\,|w_i| > \lambda_k\,\bigr], \qquad s_k = 1-(1-p)^k .
+\label{eq:prune}
+\end{equation}
+During retraining, the gradients of pruned weights are masked and the mask is re-applied after every optimiser step, so pruned weights stay at zero.
+
+% ===============================================================
+\section{Experiment A: Dense Baselines and the Learning-Rate Schedule}
+% ===============================================================
+
+\textbf{Question.} How does a dense network train, and what does the learning-rate schedule contribute to its final accuracy?
+
+\textbf{Setup.} A ResNet-56 is trained on CIFAR-10 for 200 epochs, twice: once with a step schedule (learning rate 0.1, divided by 10 at epochs 150 and 175) and once with a constant learning rate of 0.1. Everything else is identical. After every epoch we log training and validation loss and accuracy, the weight norm $\lVert W_e\rVert_2$ and the weight change
+\begin{equation}
+\Delta_e = \lVert W_e - W_{e-1}\rVert_2 .
+\label{eq:wchange}
+\end{equation}
+
+\textbf{Why.} Rewinding replays part of a training run, so the behaviour of the network at each point of training decides which checkpoints make good rewind points. Comparing the two runs shows whether accuracy and convergence are driven by the number of epochs or by the learning rate.
+
+% ===============================================================
+\section{Experiment B: One-Step Pruning with Fine-Tuning}
+% ===============================================================
+
+\textbf{Question.} How much sparsity does a trained network tolerate when it is pruned in a single step, and how much of the lost accuracy can fine-tuning recover?
+
+\textbf{Setup.} A dense ResNet-18 trained on CIFAR-10 (95.18\% test accuracy, 11{,}164{,}352 prunable weights) is pruned with global unstructured magnitude pruning (Eq.~\ref{eq:prune} with a single threshold) to 20\%, 40\%, 60\%, 80\% and 90\% sparsity. Each pruned model is then fine-tuned for 50 epochs with the mask fixed, at a learning rate of 0.001. Following Renda et al.~\cite{renda2020}, fine-tuning uses the last learning rate of the original training schedule. For each sparsity we record test accuracy before and after fine-tuning, and the accuracy recovered:
+\begin{equation}
+\text{Recovered} = A_{\text{after FT}} - A_{\text{before FT}} .
+\label{eq:recovered}
+\end{equation}
+
+\textbf{Why.} This is the simplest way to prune. If one step of pruning and a short fine-tune already reached dense accuracy at high sparsity, the much more expensive iterative procedure would not be needed. The size of the drop before fine-tuning shows how close the network is to the limit of what it can lose at once.
+
+% ===============================================================
+\section{Experiment C: IMP with Weight Rewinding}
+% ===============================================================
+
+Experiment B shows that removing many weights at once does a lot of damage, so Experiment C prunes gradually. It runs iterative magnitude pruning on ResNet-20 and studies the rewind point in six steps:
+\begin{enumerate}
+\item measure the latest working rewind point $\tstar$ in every round;
+\item build rules and formulas that predict $\tstar$ before any retraining;
+\item compare them on held-out runs;
+\item measure how much $\tstar$ varies between runs;
+\item separate that variation into noise and real differences with a data-order experiment;
+\item fit a simple formula for $\tstar$ in terms of sparsity.
+\end{enumerate}
+
+\subsection{Step 1: Measuring the Latest Working Rewind Point}
+
+\textbf{Dense training.} A dense ResNet-20 is trained for $T = 80$ epochs with
+\begin{equation}
+\eta(e) = 0.1 \times 0.1^{\,\mathbf{1}[e\ge 40] + \mathbf{1}[e\ge 60]},
+\label{eq:lr}
+\end{equation}
+and a checkpoint $\theta_t$ is saved after every epoch, so that any rewind point is available. Because the learning rate of epoch $e$ depends only on $e$, a network rewound to epoch $t$ replays the original schedule from $t$ onwards.
+
+\textbf{IMP rounds.} Each round prunes $p = 20\%$ of the surviving convolution weights (Eq.~\ref{eq:prune}), giving sparsities of 20\%, 36\%, 48.8\%, \dots, 89.3\% after ten rounds. Pruning shifts the activation statistics, so the batch-normalisation statistics~\cite{ioffe2015} are re-estimated over 100 training batches before anything is measured.
+
+\textbf{Recovery and $\tstar$.} A rewind trial $R(t, m_k)$ multiplies the dense weights $\theta_t$ by the mask and retrains them to $T$ with a fresh optimiser. It \emph{recovers} if its final validation accuracy reaches the target $A^\star = A_{\text{dense}} - \alpha$, with $\alpha = 0.5$\pp. The latest working rewind point (Eq.~\ref{eq:tstar}) is
+\[
+\tstar_k = \max\bigl\{\, t \in [t_{\min}, T] : A_{\text{val}}(R(t,m_k)) \ge A^\star \,\bigr\}, \qquad t_{\min} = 2 .
+\]
+It is found with Algorithm~\ref{alg:imp}. If the pruned model already meets the target, no retraining is needed and $\tstar = T$. If even a rewind to $t_{\min}$ fails, the round is unrecoverable and the chain stops. Otherwise a binary search locates $\tstar$ to within 2 epochs in six or seven trials, assuming that later rewinds recover less. The chain continues from the model retrained at $\tstar$.
+
+\begin{algorithm}[H]
+\caption{IMP with a binary search for the latest working rewind point $\tstar$.}
+\label{alg:imp}
+\begin{algorithmic}[1]
+\Require dense checkpoints $\theta_0,\dots,\theta_T$; target $A^\star$; prune fraction $p$; rounds $K$; $t_{\min}=2$; resolution $r=2$
+\State $\theta \gets \theta_T$; \quad $m_0 \gets \mathbf{1}$
+\For{$k = 1,\dots,K$}
+  \State $m_k \gets \textsc{GlobalMagnitudePrune}(\theta, m_{k-1}, p)$; \quad $\tilde\theta \gets \textsc{RecalibrateBN}(\theta\odot m_k)$
+  \State measure damage (Eq.~\ref{eq:damage}) and record every rule's prediction $\hat t_k$ \Comment{before searching}
+  \If{$A_{\text{val}}(\tilde\theta) \ge A^\star$}
+    \State $\tstar_k \gets T$; \quad $\theta \gets \tilde\theta$; \quad \textbf{continue}
+  \EndIf
+  \If{$A_{\text{val}}(R(t_{\min}, m_k)) < A^\star$}
+    \State \textbf{stop} \Comment{round $k$ is unrecoverable}
+  \EndIf
+  \State $lo \gets t_{\min}$; \quad $hi \gets T$
+  \While{$hi - lo > r$}
+    \State $mid \gets \lfloor (lo+hi)/2 \rfloor$
+    \If{$A_{\text{val}}(R(mid, m_k)) \ge A^\star$}
+      \State $lo \gets mid$
+    \Else
+      \State $hi \gets mid$
+    \EndIf
+  \EndWhile
+  \State $\tstar_k \gets lo$; \quad $\theta \gets R(lo, m_k)$ \Comment{continue the chain}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Runs.} The experiment was first run on two seeds. To check that the pattern is not specific to them, it was then repeated on eight further seeds, giving 10 runs.
+
+\textbf{Learning-rate budget.} Because the learning rate falls tenfold at each drop, the epoch number alone does not say how much training a rewind replays. We therefore also express a rewind point as the share of the total learning-rate budget still ahead of it:
+\begin{equation}
+\frac{B(t)}{B(0)}, \qquad B(t) = \sum_{e=t}^{T-1} \frac{\eta(e)}{\eta_{\max}} .
+\label{eq:budget}
+\end{equation}
+
+\subsection{Step 2: Rules and Formulas that Predict \texorpdfstring{$\tstar$}{t*}}
+
+Measuring $\tstar$ by search costs far more than it saves, so the next question is whether it can be predicted, before any retraining, from quantities measured right after pruning. Every prediction is recorded \emph{before} the search, so it cannot be tuned to the answer.
+
+\textbf{Damage measures.} Right after pruning and recalibration we record
+\begin{equation}
+\begin{aligned}
+\Delta L &= L^{\text{after}}_{\text{val}} - L^{\text{before}}_{\text{val}}, &
+\Delta A &= A^{\text{before}}_{\text{val}} - A^{\text{after}}_{\text{val}},\\
+\rho &= \frac{\lVert \theta \odot (m_{k-1}-m_k)\rVert_2}{\lVert \theta\odot m_{k-1}\rVert_2}, &
+h &= A^{\text{before}}_{\text{val}} - A^\star .
+\end{aligned}
+\label{eq:damage}
+\end{equation}
+
+\textbf{Damage-matching rules} compare the damage with the dense training curves:
+\begin{itemize}
+\item \textbf{Loss match:} rewind far enough back that the dense run still had to shed as much loss as pruning added, $\hat t = \max\{t : L(t)-L(T) \ge \Delta L\}$, using training or validation loss.
+\item \textbf{Accuracy match:} $\hat t = \max\{t : A(T)-A(t) \ge \Delta A\}$.
+\item \textbf{Fixed rewind points:} epoch 39 or 59, just before each learning-rate drop, and $t_{\min}$.
+\end{itemize}
+
+\textbf{Data-driven rules} use only the sparsity, fitted on training runs:
+\begin{itemize}
+\item \textbf{Sparsity line:} a least-squares line $\hat t = \beta_0 + \beta_1 s$.
+\item \textbf{Round median:} the median $\tstar$ of the same round index in the training runs.
+\end{itemize}
+
+\textbf{Learning-rate formula.} The damage rules rely on the dense training curve, which is almost flat after the first learning-rate drop. As an alternative, we modelled the accuracy a rewind trial recovers as a function of the learning-rate budget left after the rewind point. With $d = 1 - s$ the fraction of weights kept, we fit on all rewind trials
+\begin{equation}
+A(t) - A_{\text{dense}} = a_0 - a_1 \ln(1/d) - \kappa \ln\frac{B(t_{\min})}{B(t)} ,
+\label{eq:law}
+\end{equation}
+and predict $\hat t$ as the latest $t$ whose predicted accuracy still reaches the target, after subtracting a safety margin of 0 or 0.1\pp. When the predicted accuracy is below the target even at $t_{\min}$, the formula flags the round as unrecoverable.
+
+\textbf{The check.} Every rule can be combined with a \emph{check}: if the pruned model already meets the target, predict $\hat t = T$ (no retraining).
+
+\subsection{Step 3: Held-Out Evaluation}
+
+The rules were designed on the first two seeds. To judge them fairly, every split uses 5 test runs drawn from the eight new seeds, and the remaining 5 runs for fitting, giving $\binom{8}{5} = 56$ splits. Test runs never influence any fitted parameter. On the $N$ rounds that need retraining, each method is scored by
+\begin{equation}
+\text{MAE} = \frac{1}{N}\sum_{k} \bigl|\hat t_k - \tstar_k\bigr|, \qquad
+\text{too-late rate} = \frac{1}{N}\sum_{k} \mathbf{1}\bigl[\hat t_k > \tstar_k\bigr],
+\label{eq:metrics}
+\end{equation}
+and by the retraining it saves compared with always rewinding to $t_{\min}$:
+\begin{equation}
+\text{Saved} = 1 - \frac{\sum_k \bigl[(T - \hat t_k) + \mathbf{1}[\hat t_k > \tstar_k]\,(T - t_{\min})\bigr]}{\sum_k (T - t_{\min})} ,
+\label{eq:saved}
+\end{equation}
+where a too-late guess fails and has to be retrained again from $t_{\min}$.
+
+\subsection{Step 4: Spread of \texorpdfstring{$\tstar$}{t*} across Runs}
+
+At the same sparsity, $\tstar$ differs between runs. To find out whether this spread comes from the way $\tstar$ is measured, we compute the standard deviation of $\tstar$ across runs at each round,
+\begin{equation}
+\mathrm{SD}_k = \sqrt{\frac{1}{n_k - 1}\sum_{j=1}^{n_k} \bigl(\tstar_{k,j} - \bar t^{*}_k\bigr)^2 },
+\label{eq:sd}
+\end{equation}
+where $n_k$ is the number of runs with a measured $\tstar$ in round $k$, under three definitions of $\tstar$:
+\begin{enumerate}
+\item the binary search with each run's own target (the protocol of Step 1);
+\item a non-increasing curve (isotonic regression) fitted through \emph{all} rewind trials of the round, with each run's own target, so that $\tstar$ does not depend on single noisy retrains;
+\item the same curve with a \emph{common} target for all runs, the mean dense validation accuracy minus 0.5\pp, so that $\tstar$ does not depend on the noise in each run's own dense accuracy.
+\end{enumerate}
+
+\subsection{Step 5: The Data-Order Experiment}
+
+If the spread survives all three definitions, it must come from the retraining itself. To test this, we ran 10 IMP chains that share the \emph{same} initialisation and the same augmentation and differ only in the order in which training batches are drawn (in dense training, in every rewind trial and in batch-norm recalibration). Any spread between these chains is pure retraining noise. These runs use a looser tolerance, $\alpha = 2.5$\pp, which also tests whether the prediction rules transfer to a different setting. Every run trains its own dense model from scratch.
+
+The learning-rate formula (Eq.~\ref{eq:law}) was evaluated on these runs by leaving one run out over all 20 runs (10 seeds and 10 data orders). We also tested a revised version that adds two terms describing the state of the pruning chain, the accuracy deficit of the model before pruning and the pruning damage $\Delta A$:
+\begin{equation}
+\begin{split}
+A(t) - A_{\text{dense}} ={}& a_0 - a_1\ln(1/d) + a_2\bigl(A^{\text{before}}_{\text{val}} - A_{\text{dense}}\bigr)\\
+&- \bigl(k_0 + k_1 \ln(1+\Delta A)\bigr)\ln\frac{B(t_{\min})}{B(t)} .
+\end{split}
+\label{eq:revised}
+\end{equation}
+
+\subsection{Step 6: A Sparsity-Based Formula for \texorpdfstring{$\tstar$}{t*}}
+
+Steps 2--5 point to sparsity as the dominant signal. The last step therefore fits $\tstar$ directly as a function of the density $d = 1 - s$, with a form that has three interpretable parameters:
+\begin{equation}
+\frac{\tstar}{T} = \min\left(1,\; 1 + k \ln\frac{d - d_c}{d_0 - d_c}\right) .
+\label{eq:sparsity-method}
+\end{equation}
+Here $d_0$ is the \emph{knee}, the density at which $\tstar$ first falls below $T$; $d_c$ is the \emph{collapse} point, the density at which no rewind recovers the target any more; and $k$ is the steepness with which $\tstar$ falls in between. Since a rewind point that is too late fails, the formula is fitted as a \emph{lower bound}: the parameters are chosen so that the curve lies below the measured $\tstar$ of the data-order runs, so that its predictions are rarely too late.
+
+% ===============================================================
+\section{Experiment D: Knowledge Distillation across Architectures (Ongoing)}
+% ===============================================================
+
+\textbf{Question.} Does retraining a pruned network with the dense model as a teacher change how late it can be rewound, and does the behaviour of $\tstar$ carry over to other architectures?
+
+\textbf{Setup.} Each pruned model is retrained as a \emph{student} of the dense model at epoch $T$, with loss
+\begin{equation}
+\mathcal{L} = 0.1\,\mathcal{L}_{\text{CE}} + 0.9\,\tau^2\,\mathrm{KL}\bigl(p_{\text{teacher}}^{(\tau)} \,\big\Vert\, p_{\text{student}}^{(\tau)}\bigr), \qquad \tau = 4 .
+\label{eq:kd}
+\end{equation}
+The first stage compares KD with plain cross-entropy retraining on ResNet-20 (3 seeds each). The second stage runs KD on ResNet-32, -44, -56 and VGG-11 (2 seeds each). To compare models fairly, recovery uses a relative target, $\text{err}_{\text{val}} \le 1.055\,\text{err}_{\text{dense}}$ (about 0.5\pp\ for ResNet-20), and every round includes one extra probe rewind at $t = 66$. The pipeline is implemented and tested; the full runs are still in progress.
+
+% ---------------------------------------------------------------
+\chapter{System Implementation}
+\label{ch:impl}
+% ---------------------------------------------------------------
+
+All code is written in Python with PyTorch and runs on a CUDA GPU. The complete code base, including all run logs, result tables and analysis scripts, is available at
+\begin{center}
+\url{https://github.com/navya448/Iterative_Model_Compression}
+\end{center}
+Table~\ref{tab:code} summarises its structure.
+
+\begin{table}[H]
+\centering
+\caption{Main components of the code base.}
+\label{tab:code}
+\small
+\begin{tabularx}{\textwidth}{@{}p{5.4cm}X@{}}
+\toprule
+Component & Purpose\\
+\midrule
+\texttt{base\_model\_eval/} & ResNet-56 baselines with per-epoch dynamics logging; constant-LR ablation; per-batch gradient and weight norm tool (Exp.\ A)\\
+\texttt{imp\_finetuning/} & One-step global magnitude pruning with fine-tuning (Exp.\ B)\\
+\texttt{imp\_rewind/common.py}, \texttt{train\_dense.py}, \texttt{run\_imp.py} & Data, ResNet-20, masked training, dense training with per-epoch checkpoints, IMP with binary search (Exp.\ C)\\
+\texttt{imp\_rewind/rules.py}, \texttt{analyze.py} & Damage measures, candidate rules, rule scores and correlations\\
+\texttt{repeated\_experiments/} & Wrapper that runs Exp.\ C for 10 seeds, and the audit and evaluation scripts\\
+\texttt{data\_order\_experiments/} & 10-data-order experiment and formula evaluation\\
+\texttt{knowledge\_distillation/} & KD jobs for five architectures and transfer analysis (Exp.\ D)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Efficiency}
+
+\begin{itemize}
+\item \textbf{GPU-resident data.} Experiment C keeps the whole of CIFAR-10 on the GPU and performs augmentation there, which removes the data-loading bottleneck for the small ResNet-20.
+\item \textbf{Caching of trials.} Every rewind trial writes its result, per-epoch curve and final model to disk. A trial that was already run is never repeated, so interrupted runs resume where they stopped, and later analyses reuse all trials.
+\item \textbf{GPU sharing.} The data-order and KD experiments can be limited to a fraction of the GPU: after every batch the process sleeps for as long as the batch took, and the PyTorch allocator is capped at the same fraction of memory. This let two projects share the lab GPU.
+\end{itemize}
+
+\section{Reliability and Auditing}
+
+With many long runs, silent errors are a real risk. An audit script checks every run directory with 14 checks: the configuration against the protocol; the dense log and learning-rate column against the schedule; the target in config, rounds and trials; that round 1 starts from the dense model; that sparsity equals $1-0.8^k$; chain continuity; that each trial's JSON matches the CSV; and a replay of the binary search from the recorded outcomes, which must reproduce every recorded $\tstar$.
+
+The audit found a real problem. The wrapper's instructions suggested a 2-epoch smoke test in the \emph{same} folder as the real runs, and the full runs for repeated seeds 1 and 2 then resumed round 1 from that 2-epoch model (round-1 accuracy before pruning of 63.86\% and 55.16\%, against dense 91.54\% and 90.76\%). Both runs were excluded. As a fix, the data-order and KD experiments always start from scratch in a new time-stamped folder and refuse to start if the folder already holds files, and resuming must be requested explicitly.
+
+The KD runner is designed to run unattended for several days: it retries a failed job twice, skips only the jobs that depend on a failed one, records the state of every job in a status file, and refreshes the analysis after every finished chain.
+
+% ---------------------------------------------------------------
+\chapter{Performance Evaluation and Results}
+\label{ch:results}
+% ---------------------------------------------------------------
+
+This chapter reports the results in the same order as the experiments in Chapter~\ref{ch:method}: the dense baselines (Experiment A), one-step pruning with fine-tuning (Experiment B), the six steps of the IMP rewind study (Experiment C), and the status of the knowledge-distillation study (Experiment D). Each section recalls the formulas it evaluates.
+
+% ===============================================================
+\section{Experiment A: Dense Baselines and the Learning-Rate Schedule}
+% ===============================================================
+
+\subsection{Training with Learning-Rate Decay}
+
+Figures~\ref{fig:decay-acc} and~\ref{fig:decay-loss} show the training of ResNet-56 on CIFAR-10 with step learning-rate decay. Training accuracy rises above 80\% within the first 10 epochs and then climbs slowly to about 95\% by epoch 150, while validation accuracy stays between roughly 84\% and 90\% and fluctuates from one evaluation to the next. As soon as the learning rate is reduced at epoch 150, both curves jump: training accuracy reaches almost 100\% and validation accuracy settles at about 94\%, with no further fluctuation.
+
+The loss curves show the same picture. Training loss falls quickly to about 0.3 by epoch 20 and then decreases only slowly to about 0.15, while validation loss fluctuates between about 0.35 and 0.55. After the learning-rate drop, training loss falls almost to zero and validation loss drops to about 0.25, then drifts up very slightly over the last epochs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{f6_decay_acc.png}
+\caption{Experiment A: ResNet-56 on CIFAR-10 with learning-rate decay, training and validation accuracy against epoch.}
+\label{fig:decay-acc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{f6_decay_loss.png}
+\caption{Experiment A: ResNet-56 on CIFAR-10 with learning-rate decay, training and validation loss against epoch.}
+\label{fig:decay-loss}
+\end{figure}
+
+\subsection{Training with a Constant Learning Rate}
+
+Figures~\ref{fig:nolr-acc} and~\ref{fig:nolr-loss} show the same network trained with a constant learning rate of 0.1 for all 200 epochs. Training accuracy rises smoothly to about 95\%, but validation accuracy never settles: after epoch 25 it oscillates between about 84\% and 90\% for the rest of training. Training loss levels off at about 0.15, and validation loss keeps fluctuating between about 0.35 and 0.6 until the end. Without a learning-rate drop the network keeps moving around the same region and never converges to a lower-loss solution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{f6_nolr_acc.png}
+\caption{Experiment A: ResNet-56 on CIFAR-10 with a constant learning rate, training and validation accuracy against epoch.}
+\label{fig:nolr-acc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{f6_nolr_loss.png}
+\caption{Experiment A: ResNet-56 on CIFAR-10 with a constant learning rate, training and validation loss against epoch.}
+\label{fig:nolr-loss}
+\end{figure}
+
+\subsection{Learning-Rate Decay against a Constant Learning Rate}
+
+Figures~\ref{fig:cmp-trainloss}--\ref{fig:cmp-valloss} overlay the two runs. For the first 150 epochs they are almost indistinguishable in training loss, validation accuracy and validation loss. The difference appears only at the learning-rate drop:
+\begin{itemize}
+\item \textbf{Training loss} (Fig.~\ref{fig:cmp-trainloss}, log scale) of the decayed run falls by more than an order of magnitude, from about 0.15 to about 0.005, while the constant-rate run stays at about 0.14.
+\item \textbf{Validation accuracy} (Fig.~\ref{fig:cmp-valacc}) of the decayed run jumps to about 93--94\% and stays there, while the constant-rate run continues to oscillate between about 86\% and 90\%.
+\item \textbf{Validation loss} (Fig.~\ref{fig:cmp-valloss}) of the decayed run drops to about 0.24 and becomes flat, while the constant-rate run keeps fluctuating between about 0.35 and 0.55.
+\end{itemize}
+
+\textbf{Analysis.} The learning-rate schedule, not the number of epochs, decides when the network converges and how accurate it finally becomes. For the rewind study this means that the position of a checkpoint relative to the learning-rate drops matters more than its epoch number, which is why Experiment C also measures rewind points in learning-rate budget (Eq.~\ref{eq:budget}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{f6_cmp_train_loss.png}
+\caption{Experiment A: training loss (log scale) against epoch, learning-rate decay against a constant learning rate.}
+\label{fig:cmp-trainloss}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{f6_cmp_val_acc.png}
+\caption{Experiment A: validation accuracy against epoch, learning-rate decay against a constant learning rate.}
+\label{fig:cmp-valacc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{f6_cmp_val_loss.png}
+\caption{Experiment A: validation loss against epoch, learning-rate decay against a constant learning rate.}
+\label{fig:cmp-valloss}
+\end{figure}
+
+% ===============================================================
+\section{Experiment B: One-Step Pruning with Fine-Tuning}
+% ===============================================================
+
+Table~\ref{tab:ft-setup} lists the setup of the experiment, and Table~\ref{tab:ft-results} its results. The last column is the accuracy recovered by fine-tuning, $\text{Recovered} = A_{\text{after FT}} - A_{\text{before FT}}$ (Eq.~\ref{eq:recovered}), in percentage points.
+
+\begin{table}[H]
+\centering
+\caption{Experiment B: setup of the one-step pruning and fine-tuning experiment.}
+\label{tab:ft-setup}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value\\
+\midrule
+Dataset & CIFAR-10\\
+Model & ResNet-18\\
+Pruning type & Global unstructured magnitude pruning\\
+Sparsity levels & 20\%, 40\%, 60\%, 80\%, 90\%\\
+Fine-tuning epochs & 50\\
+Fine-tuning learning rate & 0.001\\
+Dense accuracy & 95.18\%\\
+Dense prunable parameters & 11{,}164{,}352\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment B: ResNet-18 on CIFAR-10, test accuracy after one-step global magnitude pruning, before and after 50 epochs of fine-tuning.}
+\label{tab:ft-results}
+\small
+\begin{tabular}{@{}rrccr@{}}
+\toprule
+Sparsity & Non-zero parameters & Accuracy before FT & Accuracy after FT & Recovered (pp)\\
+\midrule
+0\% & 11{,}164{,}352 & 95.18\% & 95.18\% & 0.00\\
+20\% & 8{,}931{,}482 & 95.21\% & 95.38\% & 0.17\\
+40\% & 6{,}698{,}612 & 95.21\% & 95.36\% & 0.15\\
+60\% & 4{,}465{,}741 & 94.97\% & 95.32\% & 0.35\\
+80\% & 2{,}232{,}871 & 89.66\% & 95.06\% & 5.40\\
+90\% & 1{,}116{,}436 & 42.35\% & 94.83\% & 52.48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{20--60\% sparsity:} pruning barely changes accuracy, and after fine-tuning the pruned models are slightly above the dense model, at about 95.3\%.
+\item \textbf{80\% sparsity:} pruning reduces accuracy to 89.66\%, and fine-tuning recovers it to 95.06\%.
+\item \textbf{90\% sparsity:} pruning causes a large drop, to 42.35\%, and fine-tuning recovers accuracy dramatically, to 94.83\%, only 0.35\pp\ below the dense model.
+\end{itemize}
+
+\textbf{Analysis.} Fine-tuning can recover substantial accuracy even after aggressive magnitude pruning. The drop before fine-tuning, however, grows very quickly beyond 60\% sparsity: at 90\% sparsity the pruned network is barely better than chance before it is retrained. The network is close to the limit of what it can lose in one step, and smaller networks with less redundancy have even less room. This motivates pruning gradually over many rounds, as in Experiment C.
+
+% ===============================================================
+\section{Experiment C: IMP with Weight Rewinding}
+% ===============================================================
+
+\subsection{Step 1: The Latest Working Rewind Point}
+
+\textbf{First two seeds.} Figure~\ref{fig:tstar-epochs} shows $\tstar$ (Eq.~\ref{eq:tstar}) in every IMP round of the first two seeds, against the sparsity $s_k = 1 - 0.8^k$ (Eq.~\ref{eq:prune}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{f6_tstar_epochs.png}
+\caption{Experiment C, Step 1: latest working rewind point $\tstar$ (in epochs) against sparsity for seeds 1 and 2.}
+\label{fig:tstar-epochs}
+\end{figure}
+
+\begin{itemize}
+\item At 20\% and 36\% sparsity, $\tstar = 80$ for both seeds: the pruned model meets the target without any retraining. At 48.8\% sparsity a rewind to epoch 78 is enough.
+\item From about 59\% sparsity $\tstar$ falls: seed 2 goes from epoch 70 to 55, 53 and 43, and seed 1 from 62 to 34. Above 80\% sparsity, seed 2 had to be rewound to epochs 2, 26 and 13.
+\item The process is path dependent. At about 74\% sparsity, seed 1 needed no retraining at all ($\tstar = 80$), because the previous round had been retrained from an early epoch and finished well above the target.
+\end{itemize}
+
+Figure~\ref{fig:tstar-lrshare} shows the same rewind points as the share of the total learning-rate budget still ahead, $B(\tstar)/B(0)$ (Eq.~\ref{eq:budget}). Almost every round up to 79\% sparsity needs less than 20\% of the budget, and most need almost none: because the learning rate after the drops is ten and a hundred times smaller, a rewind to a late epoch replays only a small part of the training. Only above 80\% sparsity does seed 2 need most of the budget again (between about 40\% and 95\%).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{f6_tstar_lrshare.png}
+\caption{Experiment C, Step 1: the same rewind points, measured as the fraction of the total learning-rate budget still ahead at $\tstar$.}
+\label{fig:tstar-lrshare}
+\end{figure}
+
+\textbf{Ten runs.} Figure~\ref{fig:tstar-10runs} shows the measured $\tstar$ in every round that needed retraining over all 10 runs. The eight new seeds confirm the trend of the first two: $\tstar$ falls steadily as sparsity grows, from close to epoch 80 at about 48\% sparsity to about epoch 20--40 at 85\%. At the same sparsity, however, $\tstar$ varies by 20--30 epochs between runs. The crosses mark rounds where even a rewind to $t_{\min} = 2$ failed; all but one of them lie above 83\% sparsity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{f6_tstar_10runs.png}
+\caption{Experiment C, Steps 1--2: measured $\tstar$ in every round that needed retraining over 10 runs, with the learning-rate formula (Eq.~\ref{eq:law}, margin 0 and 0.1\pp, fitted on all 10 runs) and the sparsity line. Crosses: rounds where even $t = 2$ failed. Shaded: sparsity above the formula's predicted capacity limit (88\%).}
+\label{fig:tstar-10runs}
+\end{figure}
+
+\textbf{Analysis.} A late rewind is enough for most rounds up to about 80\% sparsity, so IMP does not need to retrain from an early epoch in every round. This is where its retraining cost can be saved, provided $\tstar$ is known before retraining.
+
+\subsection{Step 2: Rules and Formulas that Predict \texorpdfstring{$\tstar$}{t*}}
+
+Figure~\ref{fig:tstar-10runs} also shows the two kinds of predictor fitted on the 10 runs. The sparsity line, $\hat t = \beta_0 + \beta_1 s$, passes through the middle of the measured points over the whole range. The learning-rate formula,
+\[
+A(t) - A_{\text{dense}} = a_0 - a_1 \ln(1/d) - \kappa \ln\frac{B(t_{\min})}{B(t)} \qquad \text{(Eq.~\ref{eq:law})},
+\]
+gives a stepped curve that stays close to the sparsity line up to about 80\% sparsity. It then bends down sharply as it approaches its predicted capacity limit of 88\% sparsity, beyond which its capacity term $a_0 - a_1\ln(1/d)$ falls below the target and it predicts that no rewind can recover. A safety margin of 0.1\pp\ shifts the curve a few epochs earlier.
+
+\subsection{Step 3: Held-Out Comparison of the Rules}
+
+Figure~\ref{fig:heldout} compares every rule on held-out runs over the 56 splits, using the three measures of Eqs.~\eqref{eq:metrics} and~\eqref{eq:saved}: the MAE of the predicted $\tstar$ on rounds that needed retraining, the too-late rate ($\hat t > \tstar$, so the retrain would fail), and the retraining saved compared with always rewinding to $t_{\min}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ten_fig3_heldout_comparison.png}
+\caption{Experiment C, Step 3: held-out comparison of all prediction rules over 56 splits (5 training runs, 5 unseen test runs). Dot: mean over splits; bar: 5--95\% range of splits.}
+\label{fig:heldout}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Accuracy.} The simple data-driven rules, sparsity line + check and round median + check, have the lowest error, about 7 epochs. The learning-rate formula is slightly worse, at about 8--9 epochs. The damage-matching rules (loss match, accuracy match) are off by about 12--14 epochs, fixed rewind points just before a learning-rate drop by about 17 epochs, and always rewinding to $t_{\min}$ by almost 50 epochs.
+\item \textbf{Safety.} The formula with a 0.1\pp\ margin is too late in about 23\% of rounds, fewer than the sparsity line and round median (about 30\%). Without the margin it is too late in about 46\% of rounds. Rewinding just before the last learning-rate drop is too late in almost half the rounds, and rewinding to $t_{\min}$ is never too late.
+\item \textbf{Cost.} The formula with a 0.1\pp\ margin saves about 20\% of retraining compared with always rewinding to $t_{\min}$, against about 10\% for the sparsity line + check. Without the margin it saves nothing, because each too-late guess must be retrained again from $t_{\min}$ (the second term of Eq.~\ref{eq:saved}). The ranges are wide for every method.
+\end{itemize}
+
+\textbf{Analysis.} Matching pruning damage against the dense training curves does not work, because those curves are almost flat after the first learning-rate drop. The learning-rate formula is safer and cheaper than the simple rules, but not more accurate: a straight line on sparsity predicts $\tstar$ at least as well.
+
+\subsection{Step 4: Spread of \texorpdfstring{$\tstar$}{t*} across Runs}
+
+Figure~\ref{fig:tstar-spread} shows the standard deviation of $\tstar$ across runs at each round, $\mathrm{SD}_k$ (Eq.~\ref{eq:sd}), for the three definitions of $\tstar$: binary search with each run's own target, a curve through all trials with each run's own target, and the same curve with a common target.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{f6_tstar_spread.png}
+\caption{Experiment C, Step 4: seed-to-seed standard deviation of $\tstar$ at each round (rounds 3--8; $n$ = number of runs with a measured $\tstar$) under three definitions of $\tstar$.}
+\label{fig:tstar-spread}
+\end{figure}
+
+The spread is large in every definition: from about 2.5--3.5 epochs at round 3 to about 10--11 epochs at rounds 4 and 5 and 13--15 epochs at round 8. Fitting a curve through all trials changes it very little. The common target reduces it only slightly (for example from about 14.9 to 13.2 epochs at round 8), and at rounds 5 and 6 not at all.
+
+\textbf{Analysis.} The spread is not an artefact of the binary search or of each run's own target. It must come from the retraining itself, which is what Step 5 tests.
+
+\subsection{Step 5: The Data-Order Experiment}
+\label{sec:do}
+
+Figures~\ref{fig:loro-seeds} and~\ref{fig:loro-orders} show the measured $\tstar$ by round for the 10 seeds ($\alpha = 0.5$\pp) and for the 10 data orders ($\alpha = 2.5$\pp), together with the mean leave-one-run-out predictions of the original formula (Eq.~\ref{eq:law}) and of the revised formula (Eq.~\ref{eq:revised}),
+\[
+A(t) - A_{\text{dense}} = a_0 - a_1\ln(1/d) + a_2\bigl(A^{\text{before}}_{\text{val}} - A_{\text{dense}}\bigr) - \bigl(k_0 + k_1 \ln(1+\Delta A)\bigr)\ln\frac{B(t_{\min})}{B(t)} .
+\]
+The two panels share the same vertical axis (rewind epoch $\tstar$, 0--80).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+\includegraphics[width=\linewidth]{f6_loro_seeds.png}
+\caption{10 seeds, $\alpha = 0.5$\pp}
+\label{fig:loro-seeds}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.49\textwidth}
+\includegraphics[width=\linewidth]{f6_loro_orders.png}
+\caption{10 data orders, $\alpha = 2.5$\pp}
+\label{fig:loro-orders}
+\end{subfigure}
+\caption{Experiment C, Step 5: measured $\tstar$ per IMP round (dots: one run; thick line: mean) and the mean leave-one-run-out prediction of the original formula (dashed) and the revised formula (black).}
+\label{fig:loro}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{10 seeds} (Fig.~\ref{fig:loro-seeds}). The mean $\tstar$ falls from 80 in the first rounds to about 20--30 in rounds 8--10, with a wide scatter of individual runs around it. The original formula predicts too early from round 3 on and drops to epoch 2 from round 8, predicting that these rounds cannot recover. The revised formula follows the measured mean closely, except at round 8, where it is too late.
+\item \textbf{10 data orders} (Fig.~\ref{fig:loro-orders}). With the looser tolerance, $\tstar$ stays at 80 for the first four rounds and then falls more gently, to a mean of about 46 at round 10. The data orders still scatter visibly in the later rounds, although only the order of the training data changed. The original formula, fitted mainly at the stricter tolerance, predicts too late from round 6 on. The revised formula is closer, but is still too late at rounds 7, 8 and 10.
+\end{itemize}
+
+\textbf{Analysis.} Changing nothing but the order of the training data already produces a visible spread of $\tstar$, so a large part of the run-to-run variation is retraining noise rather than a real difference between runs. No predictor can be much more precise than this noise. Adding the state of the chain improves the learning-rate formula, but it still does not transfer reliably to a different tolerance.
+
+\subsection{Step 6: A Sparsity-Based Formula for \texorpdfstring{$\tstar$}{t*}}
+
+Figure~\ref{fig:lowerbound} shows the lower-bound logarithmic fit of $\tstar$ against sparsity for the 10 data-order runs. It stays at $\tstar = 80$ (no retraining) up to about 55\% sparsity and then falls ever more steeply towards a collapse point near 91.5\% sparsity, while lying below almost all measured points.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{do_fig5_tstar_lower_bound_fit.png}
+\caption{Experiment C, Step 6: lower-bound logarithmic fit of $\tstar$ against sparsity for the 10 data orders ($\alpha = 2.5$\pp).}
+\label{fig:lowerbound}
+\end{figure}
+
+The fitted parameters of the sparsity-based formula (Eq.~\ref{eq:sparsity-method}),
+\begin{equation}
+\frac{\tstar}{T} = \min\left(1,\; 1 + k \ln\frac{d - d_c}{d_0 - d_c}\right),
+\label{eq:sparsity-formula}
+\end{equation}
+are listed in Table~\ref{tab:sparsity-formula}.
+
+\begin{table}[H]
+\centering
+\caption{Experiment C, Step 6: terms of the sparsity-based formula (Eq.~\ref{eq:sparsity-formula}) and their values fitted on the 10 data-order runs.}
+\label{tab:sparsity-formula}
+\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Term & Meaning & Fitted value\\
+\midrule
+$\tstar$ & Latest epoch we can rewind to and still recover to within $\alpha$ of the target & measured\\
+$T$ & Dense training length & 80 epochs\\
+$d = 1 - s$ & Fraction of weights kept after pruning ($s$ = sparsity) & $0.8^{\text{round}}$\\
+$d_0$ & Knee: the density where $\tstar$ first falls below $T$ & 0.454 ($s \approx 0.55$)\\
+$d_c$ & Collapse: the density where no rewind recovers the target & 0.085 ($s \approx 0.915$)\\
+$k$ & Steepness: drop in $\tstar/T$ per unit of $\ln$(remaining room) & 0.196 (15.7 epochs)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Substituting $T = 80$, $d - d_c = 0.915 - s$ and $d_0 - d_c = 0.369$ gives the curve of Fig.~\ref{fig:lowerbound} in epochs:
+\begin{equation}
+\tstar = \min\bigl(80,\; 80 + 15.7\ln(0.915 - s) - 15.7\ln 0.369\bigr) \approx \min\bigl(80,\; 95.6 + 15.7 \ln(0.915 - s)\bigr) .
+\label{eq:sparsity-epochs}
+\end{equation}
+
+\textbf{Analysis.} The formula needs no measurement after pruning other than the sparsity, and each of its parameters has a direct meaning: up to the knee no retraining is needed, past the collapse point no rewind can recover, and in between $\tstar$ falls logarithmically with the remaining room $d - d_c$. Because it was fitted as a lower bound at a single tolerance, it is a safe rule for this setting rather than a tested general predictor.
+
+% ===============================================================
+\section{Experiment D: Knowledge Distillation}
+% ===============================================================
+
+The knowledge-distillation pipeline (Eq.~\ref{eq:kd}) is implemented for all five architectures and has been tested end to end with short runs. The full runs were still in progress at the time of writing, so no results are reported here.
+
+% ===============================================================
+\section{Discussion}
+% ===============================================================
+
+Read in order, the experiments tell one story.
+\begin{enumerate}
+\item \textbf{The learning-rate schedule decides convergence} (Experiment A). The dense network reached its final accuracy only after the learning rate was reduced, and a constant learning rate never converged. Rewind points are therefore best understood by their position relative to the learning-rate drops.
+\item \textbf{One-step pruning reaches its limit quickly} (Experiment B). Fine-tuning recovers accuracy well, but the damage before fine-tuning grows sharply beyond 60\% sparsity, which favours gradual pruning.
+\item \textbf{Late rewinds are usually enough} (Experiment C, Step 1). In IMP, most rounds up to about 80\% sparsity recover from a late rewind that replays only a small share of the learning-rate budget, so knowing $\tstar$ in advance would remove most of the retraining cost.
+\item \textbf{Sparsity is the dominant signal} (Steps 2--3). A simple line on sparsity predicts $\tstar$ at least as accurately as rules based on pruning damage or on the remaining learning rate; the learning-rate formula is safer, but not more accurate.
+\item \textbf{Much of the variation in $\tstar$ is retraining noise} (Steps 4--5). The spread survives every definition of $\tstar$, and changing only the data order already produces it, which limits how precisely any rule can predict $\tstar$.
+\item \textbf{A conservative sparsity formula is a practical rule} (Step 6). Three interpretable parameters, a knee, a collapse point and a steepness, describe how $\tstar$ falls with sparsity.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\chapter{Conclusion}
+\label{ch:conc}
+% ---------------------------------------------------------------
+
+This project studied how late a pruned network can be rewound in iterative magnitude pruning and still recover the accuracy of the dense network, and whether that point can be predicted before any retraining.
+
+The dense baselines showed that the learning-rate schedule, not the number of epochs, decides when a network converges: ResNet-56 reached its final accuracy only after the learning rate was reduced, and with a constant learning rate it never settled. Pruning ResNet-18 in a single step showed that fine-tuning can recover a large drop in accuracy, but that the damage before fine-tuning grows sharply beyond 60\% sparsity, which favours pruning gradually.
+
+The IMP study on ResNet-20 measured the latest working rewind point $\tstar$ in every round. $\tstar$ moves steadily earlier as sparsity grows, but most rounds up to about 80\% sparsity recover from a late rewind that replays only a small part of the learning-rate budget, so IMP does not need to retrain from an early epoch in every round. Predicting $\tstar$ from the damage caused by pruning does not work. A formula based on the learning rate left after the rewind point was safer than simple rules, but not more accurate, and a straight line on sparsity predicted $\tstar$ at least as well. The spread of $\tstar$ between runs is large, survives every definition of $\tstar$, and appears even when only the order of the training data changes, so much of it is retraining noise that no rule can predict. Finally, a sparsity-based formula with three interpretable parameters, a knee below which no retraining is needed, a collapse point beyond which no rewind recovers, and a steepness in between, describes $\tstar$ conservatively and can replace the expensive search in this setting.
+
+In short, sparsity is the main factor that decides how late a pruned network can be rewound, and a simple, conservative rule based on sparsity is the most practical way to cut the retraining cost of iterative magnitude pruning.
+
+\section{Limitations}
+
+\begin{enumerate}
+\item \textbf{One architecture, dataset and schedule.} All $\tstar$ results are for ResNet-20 on CIFAR-10 with one 80-epoch step schedule. The KD experiment extends this to five architectures, but not to other datasets.
+\item \textbf{Few independent runs.} The held-out evaluation rests on 8 unseen seeds, and the 56 splits overlap heavily, so statistical tests have low power.
+\item \textbf{$\tstar$ is measured noisily.} Each rewind point was retrained once on a 5{,}000-image validation set, and the search has a 2-epoch resolution.
+\item \textbf{The sparsity formula is fitted in-sample.} It was fitted as a lower bound on the 10 data-order runs at a single tolerance and has not yet been tested on new runs.
+\item \textbf{Path dependence is not simulated.} Evaluation is per round on the observed chain; using a predicted $\hat t$ instead of $\tstar$ would change every later round.
+\item \textbf{No speed-up from sparsity itself.} Unstructured sparsity reduces the parameter count but gives no speed-up without sparse kernels.
+\item \textbf{The KD study is incomplete.} Its full runs were not finished in time for this report.
+\end{enumerate}
+
+\section{Future Work}
+
+\begin{enumerate}
+\item \textbf{Closed-loop test.} Run IMP on fresh seeds using the sparsity formula instead of the search, and measure total retraining epochs and final accuracy against standard IMP.
+\item \textbf{Test the sparsity formula across settings}, at other tolerances and on other architectures, and check whether its knee and collapse point can be predicted from the network.
+\item \textbf{Complete the KD study} and test whether distillation lets pruned networks be rewound later.
+\item \textbf{Reduce measurement noise} with repeated retrains near the search bracket or a larger validation split, and make the chain-stopping decision robust to a single noisy miss.
+\item \textbf{Other schedules and datasets}, to check how $\tstar$ depends on the learning-rate schedule and whether the findings hold beyond CIFAR-10.
+\item \textbf{Structured pruning}, to turn sparsity into real speed-ups.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliography}
+
+\bibitem{renda2020} A.~Renda, J.~Frankle, and M.~Carbin, ``Comparing rewinding and fine-tuning in neural network pruning,'' in \emph{Proc.\ Int.\ Conf.\ Learn.\ Represent.\ (ICLR)}, 2020.
+
+\bibitem{zullich2021} M.~Zullich, E.~Medvet, F.~A.~Pellegrino, and A.~Ansuini, ``Speeding-up pruning for artificial neural networks: Introducing accelerated iterative magnitude pruning,'' in \emph{Proc.\ 25th Int.\ Conf.\ Pattern Recognit.\ (ICPR)}, Milan, Italy, 2021, doi: 10.1109/ICPR48806.2021.9412705.
+
+\bibitem{lee2025} K.~Lee, M.~Kim, and D.-W.~Choi, ``Training-free restoration of pruned neural networks,'' 2025, arXiv:2502.08474.
+
+\bibitem{bai2023} S.~Bai, J.~Chen, X.~Shen, Y.~Qian, and Y.~Liu, ``Unified data-free compression: Pruning and quantization without fine-tuning,'' in \emph{Proc.\ IEEE/CVF Int.\ Conf.\ Comput.\ Vis.\ (ICCV)}, 2023, pp.~5876--5885.
+
+\bibitem{frankle2019} J.~Frankle and M.~Carbin, ``The lottery ticket hypothesis: Finding sparse, trainable neural networks,'' in \emph{Proc.\ Int.\ Conf.\ Learn.\ Represent.\ (ICLR)}, 2019.
+
+\bibitem{ghimire2023} D.~Ghimire and S.-H.~Kim, ``Magnitude and similarity based variable rate filter pruning for efficient convolution neural networks,'' \emph{Appl.\ Sci.}, vol.~13, no.~1, Art.\ no.~316, 2023, doi: 10.3390/app13010316.
+
+\bibitem{zhang2017} C.~Zhang, S.~Bengio, M.~Hardt, B.~Recht, and O.~Vinyals, ``Understanding deep learning requires rethinking generalization,'' in \emph{Proc.\ Int.\ Conf.\ Learn.\ Represent.\ (ICLR)}, 2017.
+
+\bibitem{arpit2017} D.~Arpit \emph{et al.}, ``A closer look at memorization in deep networks,'' in \emph{Proc.\ 34th Int.\ Conf.\ Mach.\ Learn.\ (ICML)}, PMLR vol.~70, 2017, pp.~233--242.
+
+\bibitem{frankle2020} J.~Frankle, G.~K.~Dziugaite, D.~M.~Roy, and M.~Carbin, ``Linear mode connectivity and the lottery ticket hypothesis,'' in \emph{Proc.\ 37th Int.\ Conf.\ Mach.\ Learn.\ (ICML)}, PMLR vol.~119, 2020.
+
+\bibitem{han2015} S.~Han, J.~Pool, J.~Tran, and W.~J.~Dally, ``Learning both weights and connections for efficient neural networks,'' in \emph{Adv.\ Neural Inf.\ Process.\ Syst.\ (NeurIPS)}, 2015.
+
+\bibitem{hinton2015} G.~Hinton, O.~Vinyals, and J.~Dean, ``Distilling the knowledge in a neural network,'' 2015, arXiv:1503.02531.
+
+\bibitem{he2016} K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \emph{Proc.\ IEEE Conf.\ Comput.\ Vis.\ Pattern Recognit.\ (CVPR)}, 2016, pp.~770--778.
+
+\bibitem{simonyan2015} K.~Simonyan and A.~Zisserman, ``Very deep convolutional networks for large-scale image recognition,'' in \emph{Proc.\ Int.\ Conf.\ Learn.\ Represent.\ (ICLR)}, 2015.
+
+\bibitem{ioffe2015} S.~Ioffe and C.~Szegedy, ``Batch normalization: Accelerating deep network training by reducing internal covariate shift,'' in \emph{Proc.\ 32nd Int.\ Conf.\ Mach.\ Learn.\ (ICML)}, 2015, pp.~448--456.
+
+\bibitem{krizhevsky2009} A.~Krizhevsky, ``Learning multiple layers of features from tiny images,'' Tech.\ Rep., Univ.\ of Toronto, 2009.
+
+\end{thebibliography}
+
+\end{document}
