@@ -384,7 +384,7 @@ ResNet-20, -32, -44 and -56 are the CIFAR variants of ResNet~\cite{he2016}, with
 \label{ch:method}
 % ---------------------------------------------------------------
 
-The project was carried out as a sequence of experiments, each answering a question raised by the one before it. Experiment A asks how a network trains and what role the learning-rate schedule plays. Experiment B asks how much accuracy pruning in a single step costs, and whether fine-tuning can win it back. Its answer leads to gradual pruning, which Experiment C studies in detail: it measures how late a pruned network can be rewound in every round of iterative magnitude pruning, and then, step by step, tries to predict that point, measures how noisy it is, and fits a formula for it. Experiment D, which is still running, asks whether knowledge distillation changes the picture. This chapter describes each experiment in that order; Chapter~\ref{ch:results} reports the results in the same order.
+The project was carried out as a sequence of experiments, each answering a question raised by the one before it. Experiment A asks how a network trains and what role the learning-rate schedule plays. Experiment B asks how much accuracy pruning in a single step costs, and whether fine-tuning can win it back. Its answer leads to gradual pruning, which Experiment C studies in detail: it measures how late a pruned network can be rewound in every round of iterative magnitude pruning on two seeds, builds rules and a formula that predict that point from these two runs, tests them on a larger experiment with ten seeds, checks how much of the variation is noise, and finally fits a simple formula in terms of sparsity. Experiment D, which is still running, asks whether knowledge distillation changes the picture. This chapter describes each experiment in that order; Chapter~\ref{ch:results} reports the results in the same order.
 
 % ===============================================================
 \section{Common Setup}
@@ -433,13 +433,12 @@ During retraining, the gradients of pruned weights are masked and the mask is re
 \section{Experiment C: IMP with Weight Rewinding}
 % ===============================================================
 
-Experiment B shows that removing many weights at once does a lot of damage, so Experiment C prunes gradually. It runs iterative magnitude pruning on ResNet-20 and studies the rewind point in six steps:
+Experiment B shows that removing many weights at once does a lot of damage, so Experiment C prunes gradually. It runs iterative magnitude pruning on ResNet-20 and studies the rewind point in five steps:
 \begin{enumerate}
-\item measure the latest working rewind point $\tstar$ in every round;
-\item build rules and formulas that predict $\tstar$ before any retraining;
-\item compare them on held-out runs;
-\item measure how much $\tstar$ varies between runs;
-\item separate that variation into noise and real differences with a data-order experiment;
+\item measure the latest working rewind point $\tstar$ in every round of a two-seed run;
+\item from these two runs, build rules and a formula that predict $\tstar$ before any retraining;
+\item test them on a ten-seed experiment, on runs they were not fitted on;
+\item separate the variation of $\tstar$ between runs into noise and real differences with a data-order experiment;
 \item fit a simple formula for $\tstar$ in terms of sparsity.
 \end{enumerate}
 
@@ -489,7 +488,7 @@ It is found with Algorithm~\ref{alg:imp}. If the pruned model already meets the 
 \end{algorithmic}
 \end{algorithm}
 
-\textbf{Runs.} The experiment was first run on two seeds. To check that the pattern is not specific to them, it was then repeated on eight further seeds, giving 10 runs.
+\textbf{Runs.} Step 1 is run on two seeds. Their measured $\tstar$ values are the data from which the prediction rules and the formula of Step 2 are built.
 
 \textbf{Learning-rate budget.} Because the learning rate falls tenfold at each drop, the epoch number alone does not say how much training a rewind replays. We therefore also express a rewind point as the share of the total learning-rate budget still ahead of it:
 \begin{equation}
@@ -498,8 +497,9 @@ It is found with Algorithm~\ref{alg:imp}. If the pruned model already meets the 
 \end{equation}
 
 \subsection{Step 2: Rules and Formulas that Predict \texorpdfstring{$\tstar$}{t*}}
+\label{sec:predictors}
 
-Measuring $\tstar$ by search costs far more than it saves, so the next question is whether it can be predicted, before any retraining, from quantities measured right after pruning. Every prediction is recorded \emph{before} the search, so it cannot be tuned to the answer.
+Measuring $\tstar$ by search costs far more than it saves, so the next question is whether it can be predicted, before any retraining, from quantities measured right after pruning. All rules and the formula below were designed on the two-seed run of Step 1 and are tested in Step 3. Every prediction is recorded \emph{before} the search, so it cannot be tuned to the answer.
 
 \textbf{Damage measures.} Right after pruning and recalibration we record
 \begin{equation}
@@ -534,9 +534,9 @@ and predict $\hat t$ as the latest $t$ whose predicted accuracy still reaches th
 
 \textbf{The check.} Every rule can be combined with a \emph{check}: if the pruned model already meets the target, predict $\hat t = T$ (no retraining).
 
-\subsection{Step 3: Held-Out Evaluation}
+\subsection{Step 3: Testing on the Ten-Seed Experiment}
 
-The rules were designed on the first two seeds. To judge them fairly, every split uses 5 test runs drawn from the eight new seeds, and the remaining 5 runs for fitting, giving $\binom{8}{5} = 56$ splits. Test runs never influence any fitted parameter. On the $N$ rounds that need retraining, each method is scored by
+To test the rules and the formula, the IMP experiment of Step 1 was repeated, with the same protocol, on eight further seeds, giving 10 runs in total. The tests are \emph{held out}: every split uses 5 test runs drawn from the eight new seeds, and the remaining 5 runs (the other three new seeds and the two seeds of Step 1) to fit the parameters of each rule, giving $\binom{8}{5} = 56$ splits. Test runs never influence any fitted parameter. On the $N$ rounds that need retraining, each method is scored by
 \begin{equation}
 \text{MAE} = \frac{1}{N}\sum_{k} \bigl|\hat t_k - \tstar_k\bigr|, \qquad
 \text{too-late rate} = \frac{1}{N}\sum_{k} \mathbf{1}\bigl[\hat t_k > \tstar_k\bigr],
@@ -549,23 +549,9 @@ and by the retraining it saves compared with always rewinding to $t_{\min}$:
 \end{equation}
 where a too-late guess fails and has to be retrained again from $t_{\min}$.
 
-\subsection{Step 4: Spread of \texorpdfstring{$\tstar$}{t*} across Runs}
+\subsection{Step 4: The Data-Order Experiment}
 
-At the same sparsity, $\tstar$ differs between runs. To find out whether this spread comes from the way $\tstar$ is measured, we compute the standard deviation of $\tstar$ across runs at each round,
-\begin{equation}
-\mathrm{SD}_k = \sqrt{\frac{1}{n_k - 1}\sum_{j=1}^{n_k} \bigl(\tstar_{k,j} - \bar t^{*}_k\bigr)^2 },
-\label{eq:sd}
-\end{equation}
-where $n_k$ is the number of runs with a measured $\tstar$ in round $k$, under three definitions of $\tstar$:
-\begin{enumerate}
-\item the binary search with each run's own target (the protocol of Step 1);
-\item a non-increasing curve (isotonic regression) fitted through \emph{all} rewind trials of the round, with each run's own target, so that $\tstar$ does not depend on single noisy retrains;
-\item the same curve with a \emph{common} target for all runs, the mean dense validation accuracy minus 0.5\pp, so that $\tstar$ does not depend on the noise in each run's own dense accuracy.
-\end{enumerate}
-
-\subsection{Step 5: The Data-Order Experiment}
-
-If the spread survives all three definitions, it must come from the retraining itself. To test this, we ran 10 IMP chains that share the \emph{same} initialisation and the same augmentation and differ only in the order in which training batches are drawn (in dense training, in every rewind trial and in batch-norm recalibration). Any spread between these chains is pure retraining noise. These runs use a looser tolerance, $\alpha = 2.5$\pp, which also tests whether the prediction rules transfer to a different setting. Every run trains its own dense model from scratch.
+The ten-seed experiment of Step 3 shows that, at the same sparsity, $\tstar$ differs between runs. The runs differ in their initialisation and in the order of the training data, and every rewind trial is a single noisy retrain. To find out how much of the spread is pure retraining noise, we ran 10 IMP chains that share the \emph{same} initialisation and the same augmentation and differ only in the order in which training batches are drawn (in dense training, in every rewind trial and in batch-norm recalibration). Any spread between these chains is pure retraining noise. These runs use a looser tolerance, $\alpha = 2.5$\pp, which also tests whether the prediction rules transfer to a different setting. Every run trains its own dense model from scratch.
 
 The learning-rate formula (Eq.~\ref{eq:law}) was evaluated on these runs by leaving one run out over all 20 runs (10 seeds and 10 data orders). We also tested a revised version that adds two terms describing the state of the pruning chain, the accuracy deficit of the model before pruning and the pruning damage $\Delta A$:
 \begin{equation}
@@ -576,14 +562,14 @@ A(t) - A_{\text{dense}} ={}& a_0 - a_1\ln(1/d) + a_2\bigl(A^{\text{before}}_{\te
 \label{eq:revised}
 \end{equation}
 
-\subsection{Step 6: A Sparsity-Based Formula for \texorpdfstring{$\tstar$}{t*}}
+\subsection{Step 5: A Sparsity-Based Formula for \texorpdfstring{$\tstar$}{t*}}
 
-Steps 2--5 point to sparsity as the dominant signal. The last step therefore fits $\tstar$ directly as a function of the density $d = 1 - s$, with a form that has three interpretable parameters:
+Steps 1--4 point to sparsity as the dominant signal. The last step therefore fits $\tstar$ directly as a function of the density $d = 1 - s$, with a form that has three interpretable parameters and a safety margin:
 \begin{equation}
-\frac{\tstar}{T} = \min\left(1,\; 1 + k \ln\frac{d - d_c}{d_0 - d_c}\right) .
+\frac{\tstar}{T} = \min\left(1,\; 1 + k \ln\frac{d - d_c}{d_0 - d_c} - \delta\right) .
 \label{eq:sparsity-method}
 \end{equation}
-Here $d_0$ is the \emph{knee}, the density at which $\tstar$ first falls below $T$; $d_c$ is the \emph{collapse} point, the density at which no rewind recovers the target any more; and $k$ is the steepness with which $\tstar$ falls in between. Since a rewind point that is too late fails, the formula is fitted as a \emph{lower bound}: the parameters are chosen so that the curve lies below the measured $\tstar$ of the data-order runs, so that its predictions are rarely too late.
+Here $d_0$ is the \emph{knee}, the density at which $\tstar$ first falls below $T$; $d_c$ is the \emph{collapse} point, the density at which no rewind recovers the target any more; and $k$ is the steepness with which $\tstar$ falls in between. Since a rewind point that is too late fails, the formula is fitted in two stages. First, $d_0$, $d_c$ and $k$ are chosen as a \emph{lower bound} ($\delta = 0$): the curve lies just below the measured $\tstar$ of the data-order runs. A lower bound fitted this way touches the lowest points, so any new run that falls slightly below them would be predicted too late. Second, a constant margin $\delta$ is subtracted from the falling part of the curve, so that every measured point lies a clear distance above it. The margin is a fraction of $T$, so $\delta T$ is the margin in epochs.
 
 % ===============================================================
 \section{Experiment D: Knowledge Distillation across Architectures (Ongoing)}
@@ -810,28 +796,35 @@ Figure~\ref{fig:tstar-lrshare} shows the same rewind points as the share of the 
 \label{fig:tstar-lrshare}
 \end{figure}
 
-\textbf{Ten runs.} Figure~\ref{fig:tstar-10runs} shows the measured $\tstar$ in every round that needed retraining over all 10 runs. The eight new seeds confirm the trend of the first two: $\tstar$ falls steadily as sparsity grows, from close to epoch 80 at about 48\% sparsity to about epoch 20--40 at 85\%. At the same sparsity, however, $\tstar$ varies by 20--30 epochs between runs. The crosses mark rounds where even a rewind to $t_{\min} = 2$ failed; all but one of them lie above 83\% sparsity.
+\textbf{Analysis.} In both seeds, a late rewind is enough for most rounds up to about 80\% sparsity, so IMP does not need to retrain from an early epoch in every round. This is where its retraining cost can be saved, provided $\tstar$ is known before retraining. The two runs also show the main pattern that the prediction rules of Step 2 build on: $\tstar$ falls as sparsity grows.
+
+\subsection{Step 2: Rules and Formulas Built from the Two-Seed Run}
+
+The measurements of Step 1 were used to build the predictors of Section~\ref{sec:predictors} before any further runs were made. Two of them are central to the rest of the study:
+\begin{itemize}
+\item the \textbf{sparsity line}, $\hat t = \beta_0 + \beta_1 s$, which captures the fall of $\tstar$ with sparsity seen in Fig.~\ref{fig:tstar-epochs};
+\item the \textbf{learning-rate formula},
+\[
+A(t) - A_{\text{dense}} = a_0 - a_1 \ln(1/d) - \kappa \ln\frac{B(t_{\min})}{B(t)} \qquad \text{(Eq.~\ref{eq:law})},
+\]
+which reflects the observation of Fig.~\ref{fig:tstar-lrshare} that a late rewind replays only a small share of the learning-rate budget. Its capacity term $a_0 - a_1\ln(1/d)$ predicts the accuracy a pruned network can reach with a full retrain, and the last term how much accuracy a later rewind gives up.
+\end{itemize}
+The damage-matching rules and the fixed rewind points were recorded alongside them in every round. All of these predictors are tested on new runs in Step 3.
+
+\subsection{Step 3: Testing on the Ten-Seed Experiment}
+
+\textbf{Measured $\tstar$ over ten seeds.} Figure~\ref{fig:tstar-10runs} shows the measured $\tstar$ in every round that needed retraining over all 10 runs. The eight new seeds confirm the trend of the first two: $\tstar$ falls steadily as sparsity grows, from close to epoch 80 at about 48\% sparsity to about epoch 20--40 at 85\%. At the same sparsity, however, $\tstar$ varies by 20--30 epochs between runs. The crosses mark rounds where even a rewind to $t_{\min} = 2$ failed; all but one of them lie above 83\% sparsity.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{f6_tstar_10runs.png}
-\caption{Experiment C, Steps 1--2: measured $\tstar$ in every round that needed retraining over 10 runs, with the learning-rate formula (Eq.~\ref{eq:law}, margin 0 and 0.1\pp, fitted on all 10 runs) and the sparsity line. Crosses: rounds where even $t = 2$ failed. Shaded: sparsity above the formula's predicted capacity limit (88\%).}
+\caption{Experiment C, Step 3: measured $\tstar$ in every round that needed retraining over 10 runs, with the learning-rate formula (Eq.~\ref{eq:law}, margin 0 and 0.1\pp, fitted on all 10 runs) and the sparsity line. Crosses: rounds where even $t = 2$ failed. Shaded: sparsity above the formula's predicted capacity limit (88\%).}
 \label{fig:tstar-10runs}
 \end{figure}
 
-\textbf{Analysis.} A late rewind is enough for most rounds up to about 80\% sparsity, so IMP does not need to retrain from an early epoch in every round. This is where its retraining cost can be saved, provided $\tstar$ is known before retraining.
+The figure also shows the two main predictors. The sparsity line passes through the middle of the measured points over the whole range. The learning-rate formula gives a stepped curve that stays close to the sparsity line up to about 80\% sparsity. It then bends down sharply as it approaches its predicted capacity limit of 88\% sparsity, beyond which its capacity term falls below the target and it predicts that no rewind can recover. A safety margin of 0.1\pp\ shifts the curve a few epochs earlier.
 
-\subsection{Step 2: Rules and Formulas that Predict \texorpdfstring{$\tstar$}{t*}}
-
-Figure~\ref{fig:tstar-10runs} also shows the two kinds of predictor fitted on the 10 runs. The sparsity line, $\hat t = \beta_0 + \beta_1 s$, passes through the middle of the measured points over the whole range. The learning-rate formula,
-\[
-A(t) - A_{\text{dense}} = a_0 - a_1 \ln(1/d) - \kappa \ln\frac{B(t_{\min})}{B(t)} \qquad \text{(Eq.~\ref{eq:law})},
-\]
-gives a stepped curve that stays close to the sparsity line up to about 80\% sparsity. It then bends down sharply as it approaches its predicted capacity limit of 88\% sparsity, beyond which its capacity term $a_0 - a_1\ln(1/d)$ falls below the target and it predicts that no rewind can recover. A safety margin of 0.1\pp\ shifts the curve a few epochs earlier.
-
-\subsection{Step 3: Held-Out Comparison of the Rules}
-
-Figure~\ref{fig:heldout} compares every rule on held-out runs over the 56 splits, using the three measures of Eqs.~\eqref{eq:metrics} and~\eqref{eq:saved}: the MAE of the predicted $\tstar$ on rounds that needed retraining, the too-late rate ($\hat t > \tstar$, so the retrain would fail), and the retraining saved compared with always rewinding to $t_{\min}$.
+\textbf{Held-out comparison.} Figure~\ref{fig:heldout} compares every rule on the ten-seed experiment, on held-out runs over the 56 splits, using the three measures of Eqs.~\eqref{eq:metrics} and~\eqref{eq:saved}: the MAE of the predicted $\tstar$ on rounds that needed retraining, the too-late rate ($\hat t > \tstar$, so the retrain would fail), and the retraining saved compared with always rewinding to $t_{\min}$.
 
 \begin{figure}[H]
 \centering
@@ -848,22 +841,7 @@ Figure~\ref{fig:heldout} compares every rule on held-out runs over the 56 splits
 
 \textbf{Analysis.} Matching pruning damage against the dense training curves does not work, because those curves are almost flat after the first learning-rate drop. The learning-rate formula is safer and cheaper than the simple rules, but not more accurate: a straight line on sparsity predicts $\tstar$ at least as well.
 
-\subsection{Step 4: Spread of \texorpdfstring{$\tstar$}{t*} across Runs}
-
-Figure~\ref{fig:tstar-spread} shows the standard deviation of $\tstar$ across runs at each round, $\mathrm{SD}_k$ (Eq.~\ref{eq:sd}), for the three definitions of $\tstar$: binary search with each run's own target, a curve through all trials with each run's own target, and the same curve with a common target.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.65\textwidth]{f6_tstar_spread.png}
-\caption{Experiment C, Step 4: seed-to-seed standard deviation of $\tstar$ at each round (rounds 3--8; $n$ = number of runs with a measured $\tstar$) under three definitions of $\tstar$.}
-\label{fig:tstar-spread}
-\end{figure}
-
-The spread is large in every definition: from about 2.5--3.5 epochs at round 3 to about 10--11 epochs at rounds 4 and 5 and 13--15 epochs at round 8. Fitting a curve through all trials changes it very little. The common target reduces it only slightly (for example from about 14.9 to 13.2 epochs at round 8), and at rounds 5 and 6 not at all.
-
-\textbf{Analysis.} The spread is not an artefact of the binary search or of each run's own target. It must come from the retraining itself, which is what Step 5 tests.
-
-\subsection{Step 5: The Data-Order Experiment}
+\subsection{Step 4: The Data-Order Experiment}
 \label{sec:do}
 
 Figures~\ref{fig:loro-seeds} and~\ref{fig:loro-orders} show the measured $\tstar$ by round for the 10 seeds ($\alpha = 0.5$\pp) and for the 10 data orders ($\alpha = 2.5$\pp), together with the mean leave-one-run-out predictions of the original formula (Eq.~\ref{eq:law}) and of the revised formula (Eq.~\ref{eq:revised}),
@@ -885,7 +863,7 @@ The two panels share the same vertical axis (rewind epoch $\tstar$, 0--80).
 \caption{10 data orders, $\alpha = 2.5$\pp}
 \label{fig:loro-orders}
 \end{subfigure}
-\caption{Experiment C, Step 5: measured $\tstar$ per IMP round (dots: one run; thick line: mean) and the mean leave-one-run-out prediction of the original formula (dashed) and the revised formula (black).}
+\caption{Experiment C, Step 4: measured $\tstar$ per IMP round (dots: one run; thick line: mean) and the mean leave-one-run-out prediction of the original formula (dashed) and the revised formula (black).}
 \label{fig:loro}
 \end{figure}
 
@@ -896,27 +874,29 @@ The two panels share the same vertical axis (rewind epoch $\tstar$, 0--80).
 
 \textbf{Analysis.} Changing nothing but the order of the training data already produces a visible spread of $\tstar$, so a large part of the run-to-run variation is retraining noise rather than a real difference between runs. No predictor can be much more precise than this noise. Adding the state of the chain improves the learning-rate formula, but it still does not transfer reliably to a different tolerance.
 
-\subsection{Step 6: A Sparsity-Based Formula for \texorpdfstring{$\tstar$}{t*}}
+\subsection{Step 5: A Sparsity-Based Formula for \texorpdfstring{$\tstar$}{t*}}
 
-Figure~\ref{fig:lowerbound} shows the lower-bound logarithmic fit of $\tstar$ against sparsity for the 10 data-order runs. It stays at $\tstar = 80$ (no retraining) up to about 55\% sparsity and then falls ever more steeply towards a collapse point near 91.5\% sparsity, while lying below almost all measured points.
+Figure~\ref{fig:lowerbound} shows the sparsity-based formula on the 10 data-order runs. The dashed curve is the lower-bound fit without a margin ($\delta = 0$). It stays at $\tstar = 80$ (no retraining) up to about 55\% sparsity and then falls ever more steeply towards a collapse point near 91.5\% sparsity. It lies below all measured points, but it practically touches them: at rounds 4, 7, 8 and 10 the lowest measured $\tstar$ is less than one epoch above the curve.
+
+The solid curve subtracts a margin of $\delta = 0.0625$, that is $\delta T = 5$ epochs. Every measured point now lies at least 5 epochs above the curve, which leaves room for runs that recover slightly earlier than the ones measured here. Because the margin lowers the falling part of the curve, the curve now leaves $T$ earlier, at about 41\% sparsity instead of 55\%.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\textwidth]{do_fig5_tstar_lower_bound_fit.png}
-\caption{Experiment C, Step 6: lower-bound logarithmic fit of $\tstar$ against sparsity for the 10 data orders ($\alpha = 2.5$\pp).}
+\includegraphics[width=0.85\textwidth]{do_fig5_tstar_margin_fit.png}
+\caption{Experiment C, Step 5: sparsity-based formula for $\tstar$ on the 10 data orders ($\alpha = 2.5$\pp). Dashed: lower-bound fit without a margin ($\delta = 0$); solid: with a safety margin of $\delta = 0.0625$ (5 epochs).}
 \label{fig:lowerbound}
 \end{figure}
 
 The fitted parameters of the sparsity-based formula (Eq.~\ref{eq:sparsity-method}),
 \begin{equation}
-\frac{\tstar}{T} = \min\left(1,\; 1 + k \ln\frac{d - d_c}{d_0 - d_c}\right),
+\frac{\tstar}{T} = \min\left(1,\; 1 + k \ln\frac{d - d_c}{d_0 - d_c} - \delta\right),
 \label{eq:sparsity-formula}
 \end{equation}
 are listed in Table~\ref{tab:sparsity-formula}.
 
 \begin{table}[H]
 \centering
-\caption{Experiment C, Step 6: terms of the sparsity-based formula (Eq.~\ref{eq:sparsity-formula}) and their values fitted on the 10 data-order runs.}
+\caption{Experiment C, Step 5: terms of the sparsity-based formula (Eq.~\ref{eq:sparsity-formula}) and their values fitted on the 10 data-order runs.}
 \label{tab:sparsity-formula}
 \small
 \begin{tabularx}{\textwidth}{@{}lXl@{}}
@@ -929,17 +909,25 @@ $d = 1 - s$ & Fraction of weights kept after pruning ($s$ = sparsity) & $0.8^{\t
 $d_0$ & Knee: the density where $\tstar$ first falls below $T$ & 0.454 ($s \approx 0.55$)\\
 $d_c$ & Collapse: the density where no rewind recovers the target & 0.085 ($s \approx 0.915$)\\
 $k$ & Steepness: drop in $\tstar/T$ per unit of $\ln$(remaining room) & 0.196 (15.7 epochs)\\
+$\delta$ & Safety margin: constant subtracted so that every measured point lies clearly above the curve & 0.0625 (5 epochs)\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Substituting $T = 80$, $d - d_c = 0.915 - s$ and $d_0 - d_c = 0.369$ gives the curve of Fig.~\ref{fig:lowerbound} in epochs:
+Substituting $T = 80$, $d - d_c = 0.915 - s$ and $d_0 - d_c = 0.369$ gives the curves of Fig.~\ref{fig:lowerbound} in epochs. Without the margin,
 \begin{equation}
-\tstar = \min\bigl(80,\; 80 + 15.7\ln(0.915 - s) - 15.7\ln 0.369\bigr) \approx \min\bigl(80,\; 95.6 + 15.7 \ln(0.915 - s)\bigr) .
+\tstar = \min\bigl(80,\; 80 + 15.7\ln(0.915 - s) - 15.7\ln 0.369\bigr) \approx \min\bigl(80,\; 95.6 + 15.7 \ln(0.915 - s)\bigr) ,
 \label{eq:sparsity-epochs}
 \end{equation}
+and with the margin of $\delta T = 5$ epochs,
+\begin{equation}
+\hat t = \min\bigl(80,\; 90.6 + 15.7 \ln(0.915 - s)\bigr) .
+\label{eq:sparsity-margin}
+\end{equation}
 
-\textbf{Analysis.} The formula needs no measurement after pruning other than the sparsity, and each of its parameters has a direct meaning: up to the knee no retraining is needed, past the collapse point no rewind can recover, and in between $\tstar$ falls logarithmically with the remaining room $d - d_c$. Because it was fitted as a lower bound at a single tolerance, it is a safe rule for this setting rather than a tested general predictor.
+\textbf{Margin against accuracy.} On the 61 data-order rounds that needed retraining, the curve without a margin is never too late, but its lowest point-to-curve gap is only 0.06 epochs, and its mean absolute error (Eq.~\ref{eq:metrics}) is 6.9 epochs. With the 5-epoch margin it is still never too late, every point lies at least 5 epochs above the curve, and the mean absolute error rises to 11.9 epochs: each epoch of margin costs one epoch of extra retraining per round.
+
+\textbf{Analysis.} The formula needs no measurement after pruning other than the sparsity, and each of its parameters has a direct meaning: up to the knee no retraining is needed, past the collapse point no rewind can recover, in between $\tstar$ falls logarithmically with the remaining room $d - d_c$, and the margin $\delta$ sets how cautious the rule is. Because it was fitted at a single tolerance, it is a safe rule for this setting rather than a tested general predictor; the margin makes it robust to runs that recover slightly earlier than the ones measured here.
 
 % ===============================================================
 \section{Experiment D: Knowledge Distillation}
@@ -957,8 +945,8 @@ Read in order, the experiments tell one story.
 \item \textbf{One-step pruning reaches its limit quickly} (Experiment B). Fine-tuning recovers accuracy well, but the damage before fine-tuning grows sharply beyond 60\% sparsity, which favours gradual pruning.
 \item \textbf{Late rewinds are usually enough} (Experiment C, Step 1). In IMP, most rounds up to about 80\% sparsity recover from a late rewind that replays only a small share of the learning-rate budget, so knowing $\tstar$ in advance would remove most of the retraining cost.
 \item \textbf{Sparsity is the dominant signal} (Steps 2--3). A simple line on sparsity predicts $\tstar$ at least as accurately as rules based on pruning damage or on the remaining learning rate; the learning-rate formula is safer, but not more accurate.
-\item \textbf{Much of the variation in $\tstar$ is retraining noise} (Steps 4--5). The spread survives every definition of $\tstar$, and changing only the data order already produces it, which limits how precisely any rule can predict $\tstar$.
-\item \textbf{A conservative sparsity formula is a practical rule} (Step 6). Three interpretable parameters, a knee, a collapse point and a steepness, describe how $\tstar$ falls with sparsity.
+\item \textbf{Much of the variation in $\tstar$ is retraining noise} (Steps 3--4). At the same sparsity $\tstar$ differs between runs, and changing only the data order already produces a visible spread, which limits how precisely any rule can predict $\tstar$.
+\item \textbf{A conservative sparsity formula is a practical rule} (Step 5). Three interpretable parameters, a knee, a collapse point and a steepness, describe how $\tstar$ falls with sparsity, and a safety margin of 5 epochs keeps every measured point clearly above the predicted rewind point.
 \end{enumerate}
 
 % ---------------------------------------------------------------
@@ -970,7 +958,7 @@ This project studied how late a pruned network can be rewound in iterative magni
 
 The dense baselines showed that the learning-rate schedule, not the number of epochs, decides when a network converges: ResNet-56 reached its final accuracy only after the learning rate was reduced, and with a constant learning rate it never settled. Pruning ResNet-18 in a single step showed that fine-tuning can recover a large drop in accuracy, but that the damage before fine-tuning grows sharply beyond 60\% sparsity, which favours pruning gradually.
 
-The IMP study on ResNet-20 measured the latest working rewind point $\tstar$ in every round. $\tstar$ moves steadily earlier as sparsity grows, but most rounds up to about 80\% sparsity recover from a late rewind that replays only a small part of the learning-rate budget, so IMP does not need to retrain from an early epoch in every round. Predicting $\tstar$ from the damage caused by pruning does not work. A formula based on the learning rate left after the rewind point was safer than simple rules, but not more accurate, and a straight line on sparsity predicted $\tstar$ at least as well. The spread of $\tstar$ between runs is large, survives every definition of $\tstar$, and appears even when only the order of the training data changes, so much of it is retraining noise that no rule can predict. Finally, a sparsity-based formula with three interpretable parameters, a knee below which no retraining is needed, a collapse point beyond which no rewind recovers, and a steepness in between, describes $\tstar$ conservatively and can replace the expensive search in this setting.
+The IMP study on ResNet-20 measured the latest working rewind point $\tstar$ in every round. $\tstar$ moves steadily earlier as sparsity grows, but most rounds up to about 80\% sparsity recover from a late rewind that replays only a small part of the learning-rate budget, so IMP does not need to retrain from an early epoch in every round. Predicting $\tstar$ from the damage caused by pruning does not work. Rules and a formula based on the learning rate left after the rewind point were built from a first two-seed run and tested on held-out runs of a ten-seed experiment: the formula was safer than simple rules, but not more accurate, and a straight line on sparsity predicted $\tstar$ at least as well. The spread of $\tstar$ between runs at the same sparsity is large and appears even when only the order of the training data changes, so much of it is retraining noise that no rule can predict. Finally, a sparsity-based formula with three interpretable parameters, a knee below which no retraining is needed, a collapse point beyond which no rewind recovers, and a steepness in between, together with a safety margin of 5 epochs, describes $\tstar$ conservatively and can replace the expensive search in this setting.
 
 In short, sparsity is the main factor that decides how late a pruned network can be rewound, and a simple, conservative rule based on sparsity is the most practical way to cut the retraining cost of iterative magnitude pruning.
 
