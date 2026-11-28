@@ -30,7 +30,12 @@
 \setlength{\parskip}{0.3em}
 \captionsetup{font=small}
 \graphicspath{{figures/}}
+\usepackage{tocloft}
 
+\setlength{\cftbeforechapskip}{3pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforefigskip}{2pt}
+\setlength{\cftbeforetabskip}{2pt}
 \newcommand{\tstar}{t^{*}}
 \newcommand{\pp}{\,pp}
 \newcommand{\repourl}{https://github.com/navya448/Iterative_Model_Compression}
@@ -90,7 +95,7 @@ Associate Professor, Department of Computer Science and Engineering\par}
 \vspace{0.6cm}
 
 \IfFileExists{figures/snu_logo.png}
-{\includegraphics[width=0.8\textwidth,height=4cm,keepaspectratio]{snu_logo.png}}
+{\includegraphics[width=0.6\textwidth,height=5cm,keepaspectratio]{snu_logo.png}}
 {\fbox{\parbox[c][1.3cm][c]{0.30\textwidth}{\centering\small [Shiv Nadar University Logo]}}}
 
 \vfill
@@ -164,6 +169,7 @@ Finally, we thank our families and friends for their patience and support throug
 % ---------------------------------------------------------------
 % Contents, lists
 % ---------------------------------------------------------------
+\cleardoublepage
 \tableofcontents
 \cleardoublepage
 \addcontentsline{toc}{chapter}{List of Tables}
@@ -980,7 +986,7 @@ In short, sparsity is the main factor that decides how late a pruned network can
 \item \textbf{Closed-loop test.} Run IMP on fresh seeds using the sparsity formula instead of the search, and measure total retraining epochs and final accuracy against standard IMP.
 \item \textbf{Test the sparsity formula across settings}, at other tolerances and on other architectures, and check whether its knee and collapse point can be predicted from the network.
 \item \textbf{Complete the KD study} and test whether distillation lets pruned networks be rewound later.
-\item \textbf{Reduce measurement noise} with repeated retrains near the search bracket or a larger validation split, and make the chain-stopping decision robust to a single noisy miss.
+\item \textbf{Reduce measurement noise} with retrains near the search bracket or a larger validation split, and make the chain-stopping decision robust to a single noisy miss.
 \item \textbf{Other schedules and datasets}, to check how $\tstar$ depends on the learning-rate schedule and whether the findings hold beyond CIFAR-10.
 \item \textbf{Structured pruning}, to turn sparsity into real speed-ups.
 \end{enumerate}
