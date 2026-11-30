@@ -101,7 +101,7 @@ Times are wall-clock minutes from `runs/status.json`, summed over all attempts. 
 | 19 | `dense:cifar10_resnet32:seed2` | 30 | 91.36 / 91.16 | |
 | 21 | `dense:cifar10_resnet44:seed2` | 15 | 91.86 / 91.45 | |
 | 23 | `dense:cifar10_vgg11:seed2` | 7 | 91.00 / 90.50 | |
-| 25 | `dense:cifar10_resnet56:seed2` | 19 | 92.36 / 91.41 | |
+| 25 | `dense:cifar10_resnet56:seed2` | 19 | **92.36** / 91.41 | Val 0.95 pp above test; this chain stopped early too |
 
 ### IMP chains
 
@@ -120,9 +120,9 @@ Times are wall-clock minutes from `runs/status.json`, summed over all attempts. 
 | 20 | `imp:…resnet32:seed2:kd` | 440 | stopped at round 10 | 9 (86.6%) | 39 | 1196 | |
 | 22 | `imp:…resnet44:seed2:kd` | 161 | stopped at round 10 | 9 (86.6%) | 28 | 738 | |
 | 24 | `imp:…vgg11:seed2:kd` | 36 | **completed** | 10 (89.3%) | 15 | 333 | 7 of 10 rounds needed no retraining |
-| 26 | `imp:…resnet56:seed2:kd` | running | **unfinished** | 5 (67.2%) so far | 10 | 224 | Crashed on resume (`RNG state must be a torch.ByteTensor`), fixed in commit `a1a8b1d`; was in round 6 when the data was pushed |
+| 26 | `imp:…resnet56:seed2:kd` | 51 in the final session (earlier sessions not recorded) | stopped at round 7 | 6 (73.8%) | 18 | 530 | Crashed on resume (`RNG state must be a torch.ByteTensor`), fixed in `a1a8b1d`, finished in `eec9a61`. Dense val also 0.95 pp above test |
 
-**To finish the plan,** run `python run_all.py` again on the lab machine. Every finished job is skipped and job 26 resumes inside round 6. The analysis refreshes when it finishes.
+**All 26 jobs have finished** (commit `eec9a61`). Running `python run_all.py` again skips every job and only refreshes the analysis.
 
 ---
 
